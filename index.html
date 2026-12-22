@@ -443,7 +443,7 @@ const normDec = s => en(s).replace(/[٫.,،]/g, '/').replace(/\s+/g, '');
 const dispDec = s => fa(normDec(s));
 const fr = (a, b, xl) => `<span class="fr${xl ? ' fr-xl' : ''}"><b>${fa(a)}</b><i>${fa(b)}</i></span>`;
 const np = t => `<span class="num-chip">${fa(t)}</span>`;
-const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const isPow10 = d => d >= 10 && /^10+$/.test(String(d));
 
 function parseDecParts(raw) {
   const s = normDec(raw);
@@ -814,8 +814,8 @@ const QUESTIONS = [
     prompt: 'قسمت رنگی چه کسری و چه عدد اعشاری است؟',
     visual: visualQ4,
     slots: [
-      { id: 'num', max: 3, dec: false, ph: 'صورت' },
-      { id: 'den', max: 3, dec: false, ph: 'مخرج' },
+      { id: 'num', max: 4, dec: false, ph: 'صورت' },
+      { id: 'den', max: 5, dec: false, ph: 'مخرج' },
       { id: 'dec', max: 6, dec: true, ph: '0/00' }
     ],
     hints: [
@@ -827,9 +827,11 @@ const QUESTIONS = [
     check(v) {
       const n = parseIntVal(v.num), d = parseIntVal(v.den), dp = parseDecParts(v.dec);
       if (n === null || d === null || !dp) return { incomplete: true, msg: 'هم کسر و هم اعشار را پر کن.' };
-      const fOk = d > 0 && n * 100 === d * 26;
+      const fValOk = d > 0 && n * 100 === d * 26;
+      const fOk = fValOk && isPow10(d);
       const dOk = decEqValue(v.dec, '0/26');
       if (fOk && dOk) return { ok: true, msg: 'هر دو فرم کسری و اعشاری دقیق بود.' };
+      if (fValOk && !isPow10(d)) return { ok: false, msg: 'مقدارش درست است، اما اینجا کسر اعشاری با مخرج ۱۰۰ بنویس (۲۶/۱۰۰).' };
       if (!fOk && d === 10) return { ok: false, msg: 'کل شکل ۱۰۰ خانه دارد، پس مخرج ۱۰۰ است.' };
       if (!fOk) return { ok: false, msg: 'ستون‌ها ۱۰تایی‌اند؛ ۲۶ خانه از ۱۰۰ خانه رنگ شده.' };
       if (decEqValue(v.dec, '2/6') || decEqValue(v.dec, '26')) return { ok: false, msg: 'شکل کمتر از ۱ واحد است؛ قبل از ممیز صفر بگذار.' };
@@ -970,52 +972,52 @@ const QUESTIONS = [
   },
   {
     id: 11, type: 'slots', layout: 'singleFrac',
-    prompt: `${np('0/75')} را به ساده‌ترین کسر تبدیل کن.`,
+    prompt: `${np('0/75')} را به کسر اعشاری تبدیل کن.`,
     slots: [
-      { id: 'n', max: 3, dec: false, ph: 'صورت' },
-      { id: 'd', max: 3, dec: false, ph: 'مخرج' }
+      { id: 'n', max: 5, dec: false, ph: 'صورت' },
+      { id: 'd', max: 6, dec: false, ph: 'مخرج' }
     ],
     hints: [
-      'اول ۷۵/۱۰۰ بنویس.',
-      'صورت و مخرج را بر ۲۵ تقسیم کن.'
+      'بعد از ممیز ۲ رقم داریم، پس مخرج ۱۰۰ است.',
+      'صورت ۷۵ و مخرج ۱۰۰ می‌شود.'
     ],
-    solutionText: fr(3, 4),
-    solutionVal: { n: '3', d: '4' },
+    solutionText: fr(75, 100),
+    solutionVal: { n: '75', d: '100' },
     check(v) {
       const n = parseIntVal(v.n), d = parseIntVal(v.d);
       if (n === null || d === null || d === 0) return { incomplete: true, msg: 'صورت و مخرج را بنویس.' };
-      if (n * 100 === d * 75) {
-        if (gcd(n, d) > 1) return { ok: false, msg: 'درست است، اما هنوز ساده می‌شود؛ بر عدد بزرگ‌تری تقسیم کن.' };
-        return { ok: true, msg: 'تا حد امکان ساده شد.' };
-      }
-      return { ok: false, msg: '۰/۷۵ برابر ۷۵/۱۰۰ است؛ آن را ساده کن.' };
+      if (n * 100 === d * 75 && isPow10(d)) return { ok: true, msg: 'عالی! دو رقم بعد از ممیز یعنی مخرج ۱۰۰.' };
+      if (n * 100 === d * 75 && !isPow10(d)) return { ok: false, msg: 'مقدارش درست است، اما اینجا کسر اعشاری با مخرج ۱۰، ۱۰۰ یا ۱۰۰۰ می‌خواهیم.' };
+      if (n === 75 && d === 10) return { ok: false, msg: 'بعد از ممیز ۲ رقم داریم، پس مخرج باید ۱۰۰ باشد نه ۱۰.' };
+      return { ok: false, msg: '۰/۷۵ یعنی ۷۵ صدم؛ صورت ۷۵ و مخرج ۱۰۰.' };
     }
   },
   {
     id: 12, type: 'slots', layout: 'mixed',
-    prompt: `${np('12/4')} را به عدد مخلوطِ ساده تبدیل کن.`,
+    prompt: `${np('12/4')} را به عدد مخلوط اعشاری تبدیل کن.`,
     slots: [
       { id: 'w', max: 3, dec: false, ph: 'صحیح' },
-      { id: 'n', max: 3, dec: false, ph: 'صورت' },
-      { id: 'd', max: 3, dec: false, ph: 'مخرج' }
+      { id: 'n', max: 4, dec: false, ph: 'صورت' },
+      { id: 'd', max: 6, dec: false, ph: 'مخرج' }
     ],
     hints: [
-      '۱۲ عدد صحیح است؛ فقط ۰/۴ را به کسر بنویس.',
-      '۴/۱۰ را بر ۲ ساده کن.'
+      '۱۲ قسمت صحیح است و یک رقم بعد از ممیز یعنی مخرج ۱۰.',
+      'قسمت صحیح ۱۲، صورت ۴ و مخرج ۱۰ می‌شود.'
     ],
-    solutionText: `${fa(12)} ${fr(2, 5)}`,
-    solutionVal: { w: '12', n: '2', d: '5' },
+    solutionText: `${fa(12)} ${fr(4, 10)}`,
+    solutionVal: { w: '12', n: '4', d: '10' },
     check(v) {
       const n = parseIntVal(v.n), d = parseIntVal(v.d);
       if (n === null || d === null || d === 0) return { incomplete: true, msg: 'همهٔ خانه‌ها را پر کن.' };
-      if (!v.w && n * 10 === d * 124) return { ok: false, msg: 'عدد مخلوط می‌خواهیم؛ ۱۲ را جدا بنویس.' };
+      if (!v.w && n * 10 === d * 124 && isPow10(d)) return { ok: false, msg: 'به صورت عدد مخلوط بنویس: ۱۲ را جدا بگذار.' };
       const w = parseIntVal(v.w);
       if (w === null) return { incomplete: true, msg: 'قسمت صحیح را بنویس.' };
       if (w === 12 && n * 10 === d * 4 && n < d) {
-        if (gcd(n, d) > 1) return { ok: false, msg: 'کسر ۴/۱۰ را یک مرحلهٔ دیگر بر ۲ ساده کن.' };
-        return { ok: true, msg: 'عدد مخلوط ساده دقیق بود.' };
+        if (isPow10(d)) return { ok: true, msg: 'درست است! یک رقم اعشار یعنی مخرج ۱۰.' };
+        return { ok: false, msg: 'مقدارش درست است، اما اینجا مخرج اعشاری (۱۰، ۱۰۰ یا ۱۰۰۰) را نگه دار.' };
       }
-      return { ok: false, msg: 'قسمت صحیح ۱۲ و کسر ۰/۴ ساده شده را بنویس.' };
+      if (w === 12 && n === 4 && d === 100) return { ok: false, msg: 'بعد از ممیز فقط ۱ رقم داریم، پس مخرج ۱۰ است نه ۱۰۰.' };
+      return { ok: false, msg: 'قسمت صحیح ۱۲ و قسمت اعشاری ۴ دهم (۴/۱۰) است.' };
     }
   },
   {
