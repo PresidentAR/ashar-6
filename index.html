@@ -2,389 +2,452 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>تمرین تعاملی اعداد اعشاری — پایه ششم</title>
+<title>اعداد اعشاری — پایه ششم</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F0F6FF;
-  --card:#FFFFFF;
-  --border:#D8E6FB;
-  --primary:#2563EB;
-  --primary-dark:#1D4ED8;
-  --primary-soft:#EFF6FF;
-  --pink:#DB2777;
+  --bg:#FFFFFF;
+  --surface:#F7F9FC;
+  --border:#E5E7EB;
+  --border-dark:#CBD5E1;
+  --text:#1E293B;
+  --muted:#64748B;
+  --green:#58CC02;
+  --green-dark:#46A302;
+  --green-soft:#DCFCE7;
+  --green-text:#166534;
+  --blue:#1CB0F6;
+  --blue-dark:#1899D6;
+  --blue-soft:#E0F2FE;
+  --blue-text:#075985;
+  --pink:#EC4899;
+  --pink-dark:#DB2777;
   --pink-soft:#FDF2F8;
-  --amber:#B45309;
-  --amber-bg:#FFFBEB;
-  --amber-border:#FBBF24;
-  --ok:#047857;
-  --ok-bg:#ECFDF5;
-  --ok-border:#34D399;
-  --bad:#BE123C;
-  --bad-bg:#FFF1F2;
-  --bad-border:#FDA4AF;
-  --text:#0F172A;
-  --muted:#475569;
-  --key-bg:#F8FAFC;
-  --key-border:#CBD5E1;
-  --radius:20px;
+  --amber:#F59E0B;
+  --amber-dark:#D97706;
+  --amber-soft:#FEF3C7;
+  --amber-text:#92400E;
+  --red:#FF4B4B;
+  --red-dark:#EA2B2B;
+  --red-soft:#FFE4E6;
+  --red-text:#9F1239;
+  --gold:#FACC15;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;min-height:100dvh;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums;overflow-x:hidden}
+html,body{margin:0;padding:0;min-height:100dvh;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden}
 button,input{font:inherit;touch-action:manipulation}
 button{cursor:pointer}
-.app-shell{max-width:520px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative}
 .hidden{display:none!important}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* Login */
-.login-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 16px}
-.login-card{background:var(--card);border:2px solid var(--border);border-radius:24px;padding:24px 20px;box-shadow:0 8px 24px rgba(37,99,235,.08)}
-.brand-badge{display:inline-flex;align-items:center;gap:6px;background:var(--primary-soft);color:var(--primary-dark);border:1px solid var(--border);font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:12px}
-.login-card h1{margin:0 0 8px;font-size:22px;line-height:1.4;color:var(--text);font-weight:800}
-.login-desc{margin:0 0 16px;color:var(--muted);font-size:14.5px}
-.feature-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
-.fp{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:600;color:var(--text)}
-.fp svg{width:18px;height:18px;flex:none;color:var(--primary)}
-.field-label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-.text-in{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--text);font-size:16px;outline:none;transition:border-color .15s}
-.text-in:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-.err-msg{min-height:22px;margin:6px 0 8px;font-size:13.5px;font-weight:600;color:var(--bad)}
+.shell{max-width:480px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 
-/* Buttons */
-.btn{min-height:48px;border-radius:14px;border:2px solid transparent;padding:10px 18px;font-weight:700;font-size:15.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,background-color .15s,border-color .15s}
-.btn:active:not(:disabled){transform:scale(.98)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-primary{background:var(--primary);color:#fff;width:100%;box-shadow:0 4px 12px rgba(37,99,235,.22)}
-.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
-.btn-secondary{background:var(--primary-soft);color:var(--primary-dark);border-color:var(--border)}
-.btn-amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
-.btn-ghost{background:#fff;color:var(--muted);border-color:var(--border)}
-.btn-ok{background:var(--ok);color:#fff;width:100%;box-shadow:0 4px 12px rgba(4,120,87,.22)}
-.btn svg{width:19px;height:19px;flex:none}
+/* Chunky 3D buttons */
+.btn3d{
+  width:100%;min-height:52px;padding:12px 20px;border-radius:16px;border:0;
+  border-bottom:4px solid var(--green-dark);background:var(--green);color:#fff;
+  font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .06s ease,border-bottom-width .06s ease,opacity .15s,background-color .15s;
+}
+.btn3d:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px}
+.btn3d:disabled{background:#E5E7EB;border-bottom-color:#CBD5E1;color:#94A3B8;cursor:not-allowed}
+.btn3d.blue{background:var(--blue);border-bottom-color:var(--blue-dark)}
+.btn3d.amber{background:var(--amber);border-bottom-color:var(--amber-dark)}
+.btn3d.red{background:var(--red);border-bottom-color:var(--red-dark)}
+.btn3d.ghost{background:#fff;color:var(--text);border:2px solid var(--border);border-bottom:4px solid var(--border-dark)}
+.btn3d svg{width:20px;height:20px;flex:none}
 
-/* Top bar */
-.topbar{position:sticky;top:0;z-index:20;background:rgba(240,246,255,.94);backdrop-filter:blur(8px);padding:10px 12px 8px;border-bottom:1px solid var(--border)}
-.top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.top-meta{min-width:0;flex:1}
-.station-lbl{font-size:12.5px;font-weight:700;color:var(--primary-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.counter-row{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--text)}
-.sync-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:999px;padding:3px 9px;white-space:nowrap;flex:none}
-.sync-pill.ok{color:var(--ok);border-color:var(--ok-border);background:var(--ok-bg)}
-.sync-pill.err{color:var(--bad);border-color:var(--bad-border);background:var(--bad-bg)}
-.sync-pill svg{width:14px;height:14px;flex:none}
-.map-btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;flex:none}
-.map-btn svg{width:18px;height:18px;color:var(--primary)}
-.prog-track{height:7px;background:#DBEAFE;border-radius:999px;overflow:hidden}
-.prog-fill{height:100%;background:var(--primary);border-radius:999px;transition:width .25s ease}
+/* Minimal Login */
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
+.login-mark{width:88px;height:88px;margin:0 auto 18px;display:block}
+.login h1{margin:0;text-align:center;font-size:28px;font-weight:900;color:var(--text);letter-spacing:-.01em}
+.login-sub{margin:4px 0 28px;text-align:center;font-size:15px;font-weight:600;color:var(--muted)}
+.name-in{
+  width:100%;min-height:54px;padding:12px 16px;border-radius:16px;
+  border:2px solid var(--border);border-bottom-width:3px;background:var(--surface);
+  color:var(--text);font-size:17px;font-weight:700;text-align:center;outline:none;transition:border-color .15s,background-color .15s;
+}
+.name-in:focus{border-color:var(--blue);background:#fff}
+.login-err{min-height:24px;margin:6px 0 10px;text-align:center;font-size:13.5px;font-weight:700;color:var(--red)}
 
-/* Main practice card */
-.main-scroll{flex:1;padding:12px 12px 24px}
-.main-scroll.with-pad{padding-bottom:244px}
-.q-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:16px 14px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
-.q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.q-chip{display:inline-flex;align-items:center;gap:6px;background:var(--pink-soft);color:var(--pink);border:1px solid #FBCFE8;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px}
-.q-chip.chal{background:#FEF3C7;color:#92400E;border-color:#FCD34D}
-.q-chip svg{width:14px;height:14px}
-.page-ref{font-size:12px;color:var(--muted);font-weight:600}
-.q-prompt{margin:0 0 12px;font-size:16.5px;font-weight:700;line-height:1.75;color:var(--text)}
-.q-prompt .num-pill{display:inline-block;direction:ltr;unicode-bidi:isolate;background:var(--primary-soft);color:var(--primary-dark);border:1px solid #BFDBFE;border-radius:8px;padding:0 7px;margin:0 2px;font-weight:800}
+/* Minimal Top Chrome */
+.topbar{
+  height:56px;padding:0 12px;display:flex;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+}
+.icon-btn{
+  width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;position:relative;
+  transition:background-color .12s,color .12s,transform .08s;
+}
+.icon-btn:active{transform:scale(.92);background:var(--surface)}
+.icon-btn svg{width:24px;height:24px}
+.icon-btn.hint-on{color:#D97706}
+.icon-btn.hint-pulse{color:#D97706;animation:hintPulse 1.3s ease-in-out infinite}
+.icon-btn.muted{color:#CBD5E1}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
 
-/* Inline Fraction */
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;margin:0 3px;font-weight:800;direction:ltr;unicode-bidi:isolate}
-.fr b{border-bottom:2px solid currentColor;padding:0 5px 1px;min-width:22px;text-align:center}
-.fr i{font-style:normal;padding:1px 5px 0;min-width:22px;text-align:center}
-.fr-lg{font-size:20px}
+.prog-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.prog-track{flex:1;height:13px;border-radius:999px;background:#E5E7EB;overflow:hidden;position:relative}
+.prog-fill{height:100%;border-radius:999px;background:var(--green);position:relative;transition:width .35s cubic-bezier(.34,1.35,.64,1)}
+.prog-fill::after{content:"";position:absolute;top:2.5px;left:6px;right:6px;height:3.5px;border-radius:999px;background:rgba(255,255,255,.35)}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none;transition:background-color .2s}
+.sync-dot.saving{background:var(--amber);animation:hintPulse .9s ease-in-out infinite}
+.sync-dot.ok{background:var(--green)}
+.sync-dot.err{background:var(--red)}
+.top-tools{display:flex;align-items:center;gap:2px;flex:none}
 
-/* Visual stage */
-.visual-box{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:16px;padding:10px 8px;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.visual-box svg{width:100%;max-width:100%;height:auto;display:block}
-.visual-cap{font-size:12px;color:var(--muted);font-weight:600;margin-top:6px;text-align:center}
+/* Canvas Area */
+.canvas{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 18px 20px}
+.canvas.pad-keypad{padding-bottom:206px}
+.canvas.pad-btn{padding-bottom:96px}
+.canvas.pad-drawer{padding-bottom:210px}
+.canvas.top-align{justify-content:flex-start;padding-top:16px}
 
-/* Custom math input slots */
-.slot{display:inline-flex;align-items:center;justify-content:center;min-width:66px;min-height:48px;padding:4px 10px;border:2px solid #93C5FD;border-radius:12px;background:#fff;color:var(--text);font-size:20px;font-weight:800;direction:ltr;unicode-bidi:isolate;cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s,background-color .15s;vertical-align:middle;user-select:none}
-.slot.sm{min-width:52px;font-size:19px}
-.slot.xs{min-width:44px;min-height:48px;padding:4px 6px;font-size:20px}
-.slot.lg{min-width:128px;min-height:52px;font-size:22px}
-.slot.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 3px rgba(37,99,235,.22)}
-.slot.active::after{content:"";display:inline-block;width:2px;height:22px;background:var(--primary);margin-left:2px;animation:blink 1s step-end infinite}
-.slot.empty::before{content:attr(data-ph);color:#94A3B8;font-size:14px;font-weight:600}
+.q-title{
+  margin:0 0 18px;font-size:19.5px;font-weight:800;line-height:1.55;color:var(--text);text-align:center;
+}
+.q-title .star-ic{width:20px;height:20px;color:#EAB308;vertical-align:-3px;margin-left:4px;display:inline-block}
+.num-chip{display:inline-block;direction:ltr;unicode-bidi:isolate;background:var(--blue-soft);color:var(--blue-text);border-radius:9px;padding:0 7px;margin:0 2px;font-weight:900}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-weight:900;direction:ltr;unicode-bidi:isolate}
+.fr b{border-bottom:2.5px solid currentColor;padding:0 5px 1px;min-width:24px;text-align:center}
+.fr i{font-style:normal;padding:1px 5px 0;min-width:24px;text-align:center}
+.fr-xl{font-size:22px}
+
+.visual-stage{margin:0 auto 18px;width:100%;max-width:340px;display:flex;justify-content:center}
+.visual-stage svg{width:100%;height:auto;display:block}
+
+/* Compact inline hint chips */
+.hints-area{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.hint-chip{
+  display:flex;align-items:flex-start;gap:7px;background:var(--amber-soft);color:var(--amber-text);
+  border:1.5px solid #FDE68A;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.5;
+  animation:fadeSlide .2s ease-out;
+}
+.hint-chip svg{width:17px;height:17px;color:#D97706;flex:none;margin-top:2px}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Answer Stage & Slots */
+.stage{width:100%;position:relative}
+.slot{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:64px;min-height:52px;padding:4px 10px;border-radius:14px;
+  border:2px solid var(--border-dark);border-bottom:4px solid #94A3B8;
+  background:#fff;color:var(--text);font-size:22px;font-weight:900;
+  direction:ltr;unicode-bidi:isolate;cursor:pointer;user-select:none;
+  transition:border-color .12s,background-color .12s;
+}
+.slot.sm{min-width:52px;min-height:50px;font-size:20px}
+.slot.xs{min-width:48px;min-height:54px;padding:4px 6px;font-size:23px}
+.slot.lg{min-width:146px;min-height:58px;font-size:25px}
+.slot.active{border-color:var(--blue);border-bottom-color:var(--blue-dark);background:var(--blue-soft);color:var(--blue-text)}
+.slot.active::after{content:"";display:inline-block;width:2.5px;height:24px;background:var(--blue-dark);margin-left:2px;border-radius:2px;animation:blink 1s step-end infinite}
+.slot.empty::before{content:attr(data-ph);color:#CBD5E1;font-size:17px;font-weight:700}
 .slot.empty.active::before{content:""}
-.slot.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
-.slot.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.slot.ok{border-color:var(--green);border-bottom-color:var(--green-dark);background:var(--green-soft);color:var(--green-text)}
 @keyframes blink{50%{opacity:0}}
 
-.eq-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;direction:ltr;unicode-bidi:isolate;padding:10px 6px;font-size:20px;font-weight:800;margin-bottom:8px}
-.eq-op{color:var(--muted);font-weight:800;padding:0 2px}
-.eq-arrow{color:var(--ok);display:inline-flex;align-items:center}
+.eq-row{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:8px;direction:ltr;unicode-bidi:isolate;font-size:22px;font-weight:900;margin:8px 0}
+.eq-op{color:var(--muted);padding:0 1px}
+.eq-arrow{color:var(--green-dark);display:inline-flex}
 .eq-arrow svg{width:22px;height:22px}
-.frac-input{display:inline-flex;flex-direction:column;align-items:center;gap:4px;direction:ltr;unicode-bidi:isolate}
-.frac-bar{width:100%;min-width:56px;height:2.5px;background:var(--text);border-radius:2px}
-.input-group-label{font-size:13.5px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:6px}
-.dual-ans{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:8px 0 6px}
-.dual-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--border);border-radius:16px;padding:10px 14px}
+.frac-box{display:inline-flex;flex-direction:column;align-items:center;gap:5px;direction:ltr;unicode-bidi:isolate}
+.frac-bar{width:100%;min-width:58px;height:3px;background:var(--text);border-radius:3px}
 
-/* Place value table (LTR to match Iranian textbook) */
-.pv-wrap{direction:ltr;unicode-bidi:isolate;width:100%;max-width:340px;margin:6px auto 10px;border:2px solid #CBD5E1;border-radius:16px;overflow:hidden;background:#fff}
-.pv-grid{display:grid;grid-template-columns:1fr 1fr 4px 1fr 1fr;align-items:stretch}
-.pv-head{background:#FCE7F3;color:#831843;font-size:13.5px;font-weight:800;text-align:center;padding:8px 2px;border-bottom:2px solid #CBD5E1}
+/* Place Value Table (LTR matching Iranian textbook) */
+.pv-wrap{direction:ltr;unicode-bidi:isolate;width:100%;max-width:340px;margin:4px auto;border:2px solid var(--border-dark);border-radius:18px;overflow:hidden;background:#fff}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr 4px 1fr 1fr}
+.pv-head{background:var(--pink-soft);color:#9D174D;font-size:13.5px;font-weight:800;text-align:center;padding:10px 2px;border-bottom:2px solid var(--border-dark)}
 .pv-line{background:var(--pink)}
-.pv-cell{display:flex;align-items:center;justify-content:center;padding:12px 4px;border-right:1px solid #E2E8F0}
+.pv-cell{display:flex;align-items:center;justify-content:center;padding:16px 4px;border-right:1px solid var(--border)}
 .pv-cell.no-br{border-right:0}
-.pv-sep-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--pink);margin-bottom:8px}
 
-/* Multiplier equation (Q14) */
-.mul-eq{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr;unicode-bidi:isolate;padding:18px 4px 20px;flex-wrap:wrap}
-.mul-pair{position:relative;display:inline-flex;align-items:center;gap:10px}
-.mul-badge-top,.mul-badge-bot{position:absolute;left:50%;transform:translateX(-50%);background:#FEF3C7;color:#92400E;border:1.5px solid #F59E0B;border-radius:999px;font-size:12px;font-weight:800;padding:0 7px;line-height:1.5;white-space:nowrap}
-.mul-badge-top{top:-20px}
-.mul-badge-bot{bottom:-20px}
+/* Multiplier badges (Q14) */
+.mul-wrap{position:relative;display:inline-flex;align-items:center;gap:9px;padding:24px 0}
+.mul-tag{position:absolute;left:50%;transform:translateX(-50%);background:var(--amber-soft);color:var(--amber-text);border:1.5px solid #F59E0B;border-radius:999px;font-size:13px;font-weight:900;padding:0 9px;line-height:1.45;white-space:nowrap}
+.mul-tag.top{top:-2px}
+.mul-tag.bot{bottom:-2px}
 
-/* Multiple Choice */
-.choices{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 8px}
+/* Chunky 3D Multiple Choice */
+.choices{display:grid;grid-template-columns:1fr;gap:11px;width:100%}
 .choices.cols-2{grid-template-columns:1fr 1fr}
-.choice-btn{min-height:54px;border:2px solid var(--border);border-radius:16px;background:#fff;color:var(--text);padding:10px 14px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;transition:border-color .15s,background-color .15s,transform .1s}
-.choices.cols-2 .choice-btn{justify-content:center;text-align:center;font-size:19px;direction:ltr}
-.choice-btn:active:not(:disabled){transform:scale(.99)}
-.choice-btn.selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
-.choice-btn.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
-.choice-btn.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
-.choice-dot{width:22px;height:22px;border-radius:50%;border:2px solid #94A3B8;flex:none;display:inline-flex;align-items:center;justify-content:center}
-.choice-btn.selected .choice-dot{border-color:var(--primary);background:var(--primary)}
-.choice-btn.selected .choice-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
-.choice-btn.ok .choice-dot{border-color:var(--ok);background:var(--ok);color:#fff}
-.choice-btn.bad .choice-dot{border-color:var(--bad);background:var(--bad);color:#fff}
-.choice-dot svg{width:14px;height:14px}
+.choice{
+  min-height:58px;padding:12px 16px;border-radius:16px;
+  border:2px solid var(--border);border-bottom:4px solid var(--border-dark);
+  background:#fff;color:var(--text);font-size:17px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  transition:transform .06s ease,border-bottom-width .06s ease,border-color .12s,background-color .12s;
+}
+.choices.cols-2 .choice{min-height:72px;font-size:21px;direction:ltr}
+.choice:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px}
+.choice.sel{border-color:var(--blue);border-bottom-color:var(--blue-dark);background:var(--blue-soft);color:var(--blue-text)}
+.choice.ok{border-color:var(--green);border-bottom-color:var(--green-dark);background:var(--green-soft);color:var(--green-text)}
+.choice.bad{border-color:var(--red);border-bottom-color:var(--red-dark);background:var(--red-soft);color:var(--red-text)}
 
-/* Interactive 10x10 coloring grid (Q5) */
-.grid10-wrap{width:100%;max-width:310px;margin:0 auto}
-.grid10-wrap svg rect[data-cell]{cursor:pointer}
-.grid10-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;width:100%}
-.ctl-btn{min-height:48px;border-radius:12px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:13.5px;font-weight:700;padding:6px 8px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.ctl-btn.add-ten{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
-.ctl-btn.add-one{background:#ECFDF5;border-color:#6EE7B7;color:#047857}
-.ctl-btn:active:not(:disabled){transform:scale(.97)}
-.ctl-btn:disabled{opacity:.45;cursor:not-allowed}
+/* Interactive 10x10 Grid (Q5) */
+.g10-box{width:100%;max-width:296px;margin:0 auto}
+.g10-box svg{touch-action:none;user-select:none}
+.g10-box svg rect[data-cell]{cursor:pointer}
+.g10-bar{display:flex;align-items:center;gap:8px;margin-top:12px;width:100%;max-width:296px;margin-left:auto;margin-right:auto}
+.g10-btn{
+  flex:1;min-height:46px;padding:6px 8px;border-radius:13px;
+  border:2px solid var(--border);border-bottom:3.5px solid var(--border-dark);
+  background:#fff;color:var(--text);font-size:14px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .06s ease,border-bottom-width .06s ease;
+}
+.g10-btn:active:not(:disabled){transform:translateY(2.5px);border-bottom-width:1px}
+.g10-btn.ten{background:var(--blue-soft);border-color:#7DD3FC;border-bottom-color:#0EA5E9;color:var(--blue-text)}
+.g10-btn.one{background:var(--green-soft);border-color:#86EFAC;border-bottom-color:var(--green);color:var(--green-text)}
+.g10-btn.ic{flex:none;width:46px;padding:0;color:var(--muted)}
+.g10-btn.ic svg{width:20px;height:20px}
+.g10-btn:disabled{opacity:.45;cursor:not-allowed}
 
-/* Hints & Feedback */
-.hint-box{margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--amber-bg);border:1.5px solid var(--amber-border);color:#78350F;font-size:14px;display:flex;gap:8px;align-items:flex-start}
-.hint-box svg{width:20px;height:20px;color:#D97706;flex:none;margin-top:2px}
-.hint-box strong{display:block;font-size:13px;margin-bottom:2px;color:#92400E}
+/* Docked Bottom Action Bar (non-keypad questions) */
+.bottom-dock{
+  position:fixed;bottom:0;left:0;right:0;z-index:25;
+  background:#fff;border-top:2px solid var(--border);
+  padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+}
+.bottom-dock-inner{max-width:448px;margin:0 auto}
 
-.fb-box{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid transparent;font-size:14.5px;display:flex;gap:9px;align-items:flex-start}
-.fb-box svg{width:22px;height:22px;flex:none;margin-top:1px}
-.fb-box.ok{background:var(--ok-bg);border-color:var(--ok-border);color:#065F46}
-.fb-box.retry{background:var(--amber-bg);border-color:var(--amber-border);color:#78350F}
-.fb-box.rev{background:var(--primary-soft);border-color:#93C5FD;color:#1E3A8A}
-.fb-title{font-weight:800;display:block;margin-bottom:2px}
+/* Compact 5x3 Persian Math Keypad */
+.keypad{
+  position:fixed;bottom:0;left:0;right:0;z-index:25;
+  background:#F8FAFC;border-top:2px solid var(--border);
+  padding:10px 10px calc(12px + env(safe-area-inset-bottom));
+}
+.kp-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;direction:ltr}
+.kp{
+  min-height:48px;border-radius:12px;border:1.5px solid #CBD5E1;border-bottom:3.5px solid #94A3B8;
+  background:#fff;color:var(--text);font-size:21px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .05s ease,border-bottom-width .05s ease,background-color .08s;
+}
+.kp:active:not(:disabled){transform:translateY(2.5px);border-bottom-width:1px;background:#EFF6FF}
+.kp:disabled{opacity:.35;background:#F1F5F9;border-bottom-width:2px;cursor:not-allowed}
+.kp.dec{background:var(--pink-soft);border-color:#F9A8D4;border-bottom-color:var(--pink);color:var(--pink-dark);font-size:22px}
+.kp.del{background:var(--red-soft);border-color:#FECDD3;border-bottom-color:#F87171;color:var(--red-text)}
+.kp.next{background:var(--blue-soft);border-color:#7DD3FC;border-bottom-color:var(--blue);color:var(--blue-text);font-size:14px;direction:rtl}
+.kp.check{
+  background:var(--green);border:0;border-bottom:4px solid var(--green-dark);
+  color:#fff;font-size:16px;font-weight:900;direction:rtl;
+}
+.kp.check:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px;background:var(--green)}
+.kp.check:disabled{opacity:1;background:#E5E7EB;border-bottom:4px solid #CBD5E1;color:#94A3B8}
+.kp svg{width:22px;height:22px}
 
-.action-stack{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.action-row{display:flex;gap:8px}
-.action-row .btn{flex:1;padding:10px 10px;font-size:14px}
-.nav-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #E2E8F0}
-.nav-link-btn{min-height:44px;background:transparent;border:0;color:var(--muted);font-size:13.5px;font-weight:700;padding:4px 8px;display:inline-flex;align-items:center;gap:4px}
-.nav-link-btn:hover:not(:disabled){color:var(--primary-dark)}
-.nav-link-btn:disabled{opacity:.35;cursor:not-allowed}
-.nav-link-btn svg{width:17px;height:17px}
-.student-strip{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 0;font-size:12.5px;color:var(--muted)}
-.student-strip button{background:none;border:0;color:var(--primary-dark);font-size:12.5px;font-weight:700;padding:6px 4px;min-height:36px;text-decoration:underline}
+/* Slide-up Feedback Drawer (Duolingo style) */
+.drawer{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  border-top-left-radius:24px;border-top-right-radius:24px;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(105%);
+  transition:transform .28s cubic-bezier(.175,.885,.32,1.18);
+  pointer-events:none;
+  box-shadow:0 -10px 30px rgba(15,23,42,.12);
+}
+.drawer.open{transform:translateY(0);pointer-events:auto}
+.drawer.ok{background:var(--green-soft);border-top:3px solid var(--green);color:var(--green-text)}
+.drawer.warn{background:var(--amber-soft);border-top:3px solid var(--amber);color:var(--amber-text)}
+.drawer.bad{background:var(--red-soft);border-top:3px solid var(--red);color:var(--red-text)}
+.drawer.rev{background:var(--blue-soft);border-top:3px solid var(--blue);color:var(--blue-text)}
+.drawer-inner{max-width:448px;margin:0 auto}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.drawer-title-wrap{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900}
+.drawer-title-wrap svg{width:24px;height:24px;flex:none}
+.drawer-msg{margin:0 0 14px;font-size:14.5px;font-weight:700;line-height:1.55}
+.reveal-link{
+  border:1.5px solid currentColor;background:rgba(255,255,255,.55);color:inherit;
+  border-radius:10px;padding:4px 10px;font-size:12.5px;font-weight:800;min-height:34px;flex:none;
+}
 
-/* Docked custom Persian math keypad */
-.keypad{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:2px solid var(--border);box-shadow:0 -8px 28px rgba(15,23,42,.12);padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
-.keypad-inner{max-width:500px;margin:0 auto}
-.kp-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:0 2px}
-.kp-label{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kp-hide{min-height:32px;border:1px solid var(--border);background:var(--bg);color:var(--muted);border-radius:8px;padding:0 10px;font-size:12px;font-weight:700}
-.kp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;direction:ltr}
-.kp-key{min-height:48px;border:1.5px solid var(--key-border);border-radius:12px;background:var(--key-bg);color:var(--text);font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 0 #CBD5E1;transition:transform .08s,background-color .1s}
-.kp-key:active:not(:disabled){transform:translateY(1px);box-shadow:none;background:#DBEAFE}
-.kp-key:disabled{opacity:.35;box-shadow:none;cursor:not-allowed;background:#F1F5F9}
-.kp-key.kp-dec{background:var(--pink-soft);border-color:#F9A8D4;color:var(--pink);box-shadow:0 2px 0 #F472B6}
-.kp-key.kp-del{background:#FFF1F2;border-color:#FECDD3;color:var(--bad);box-shadow:0 2px 0 #FDA4AF}
-.kp-key.kp-next{background:var(--primary-soft);border-color:#93C5FD;color:var(--primary-dark);font-size:13.5px;font-weight:800;box-shadow:0 2px 0 #93C5FD;direction:rtl;padding:0 4px}
-.kp-key.kp-check{background:var(--primary);border-color:var(--primary-dark);color:#fff;font-size:14.5px;font-weight:800;box-shadow:0 2px 0 var(--primary-dark);direction:rtl}
-.kp-key svg{width:22px;height:22px}
+/* Menu / Map Bottom Sheet */
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));max-height:85dvh;overflow-y:auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-meta{min-width:0}
+.sheet-name{font-size:16px;font-weight:900;color:var(--text)}
+.sheet-sync{font-size:12.5px;font-weight:700;color:var(--muted)}
+.sheet-sync.ok{color:var(--green-text)}
+.sheet-sync.err{color:var(--red-text)}
+.map-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.tile{
+  min-height:48px;border-radius:13px;border:2px solid var(--border);border-bottom:3.5px solid var(--border-dark);
+  background:#fff;color:var(--text);font-size:16px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.tile:active{transform:translateY(2px);border-bottom-width:1.5px}
+.tile.cur{border-color:var(--blue);border-bottom-color:var(--blue-dark);box-shadow:0 0 0 2px rgba(28,176,246,.28)}
+.tile.ok1{background:var(--green-soft);border-color:var(--green);border-bottom-color:var(--green-dark);color:var(--green-text)}
+.tile.ok2{background:#ECFDF5;border-color:#86EFAC;border-bottom-color:#22C55E;color:#15803D}
+.tile.rev{background:var(--blue-soft);border-color:var(--blue);border-bottom-color:var(--blue-dark);color:var(--blue-text)}
+.tile.retry{background:var(--amber-soft);border-color:var(--amber);border-bottom-color:var(--amber-dark);color:var(--amber-text)}
+.sheet-link{display:block;width:100%;margin-top:8px;min-height:44px;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:700;text-align:center}
 
-/* Bottom sheet question map */
-.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet-panel{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:82dvh;overflow-y:auto}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sheet-head h2{margin:0;font-size:17px;font-weight:800}
-.close-btn{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);display:inline-flex;align-items:center;justify-content:center}
-.close-btn svg{width:20px;height:20px}
-.map-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
-.m-tile{min-height:50px;border-radius:12px;border:2px solid var(--border);background:#fff;color:var(--text);font-size:16px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.m-tile.cur{box-shadow:0 0 0 3px rgba(37,99,235,.32);border-color:var(--primary)}
-.m-tile.solved-1{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok)}
-.m-tile.solved-2{background:#ECFDF5;border-color:#86EFAC;color:#15803D}
-.m-tile.revealed{background:var(--primary-soft);border-color:#93C5FD;color:var(--primary-dark)}
-.m-tile.retry{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
-.m-tile small{font-size:10px;font-weight:700;line-height:1}
-.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:14px}
-.lg-item{display:inline-flex;align-items:center;gap:5px}
-.lg-dot{width:13px;height:13px;border-radius:4px;border:1.5px solid transparent}
+/* Clean Summary Screen */
+.summary{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+.sum-badge{width:72px;height:72px;border-radius:22px;background:var(--green-soft);border:2px solid var(--green);border-bottom:5px solid var(--green-dark);color:var(--green-dark);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.sum-badge svg{width:38px;height:38px}
+.summary h1{margin:0 0 4px;text-align:center;font-size:24px;font-weight:900}
+.sum-sync{text-align:center;font-size:13.5px;font-weight:800;color:var(--green-text);margin-bottom:20px}
+.sum-sync.err{color:var(--red-text)}
+.sum-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.s-box{border:2px solid var(--border);border-bottom:4px solid var(--border-dark);border-radius:16px;padding:12px 6px;text-align:center;background:#fff}
+.s-val{font-size:24px;font-weight:900;color:var(--text);line-height:1.2}
+.s-val.green{color:var(--green-dark)}
+.s-lbl{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.rev-list{margin-bottom:20px}
+.rev-title{font-size:13.5px;font-weight:800;color:var(--muted);margin-bottom:8px;text-align:center}
+.rev-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rev-chip{
+  min-width:46px;min-height:42px;padding:0 12px;border-radius:12px;
+  border:2px solid var(--amber);border-bottom:3.5px solid var(--amber-dark);
+  background:var(--amber-soft);color:var(--amber-text);font-size:14.5px;font-weight:900;
+}
 
-/* Summary screen */
-.sum-card{background:#fff;border:2px solid var(--border);border-radius:24px;padding:20px 16px;box-shadow:0 6px 20px rgba(37,99,235,.08)}
-.sum-hero{text-align:center;margin-bottom:16px}
-.sum-icon{width:56px;height:56px;border-radius:18px;background:var(--ok-bg);border:2px solid var(--ok-border);color:var(--ok);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}
-.sum-icon svg{width:30px;height:30px}
-.sum-hero h1{margin:0 0 4px;font-size:21px;font-weight:800}
-.sum-hero p{margin:0;color:var(--muted);font-size:14px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.stat-box{background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:10px 6px;text-align:center}
-.stat-val{font-size:22px;font-weight:800;color:var(--primary-dark);line-height:1.2}
-.stat-lbl{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
-.st-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.st-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:#F8FAFC}
-.st-name{font-size:14px;font-weight:700}
-.st-score{font-size:13.5px;font-weight:800;color:var(--primary-dark);background:var(--primary-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
-.review-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.rev-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--amber-bg);border:1.5px solid var(--amber-border);font-size:13.5px;font-weight:700;color:#78350F}
-.rev-item button{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid #D97706;background:#fff;color:#92400E;font-size:12.5px;font-weight:700;flex:none}
-.sum-sync{text-align:center;font-size:13.5px;font-weight:700;padding:10px;border-radius:12px;margin-bottom:12px;background:var(--ok-bg);border:1.5px solid var(--ok-border);color:var(--ok)}
-.sum-sync.err{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad)}
+/* Micro-interactions & Confetti */
+.anim-pop{animation:popScale .32s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popScale{0%{transform:scale(1)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+.anim-shake{animation:shakeX .36s ease-in-out}
+@keyframes shakeX{0%,100%{transform:translateX(0)}18%,58%{transform:translateX(-8px)}38%,78%{transform:translateX(8px)}}
+
+.confetti-burst{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.cf-dot{position:absolute;width:10px;height:10px;border-radius:3px;animation:cfFly .7s cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes cfFly{
+  0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.45) rotate(var(--rot))}
+}
 
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .confetti-burst{display:none!important}
 }
-@media (max-width:360px){
-  .q-card{padding:14px 10px}
-  .slot{min-width:58px;font-size:18px}
-  .slot.xs{min-width:40px;font-size:18px}
-  .dual-ans{gap:10px}
-  .dual-item{padding:8px 10px}
+@media (max-width:355px){
+  .canvas{padding:10px 12px 20px}
+  .slot.xs{min-width:42px;font-size:20px}
+  .eq-row{gap:5px;font-size:20px}
 }
 </style>
 </head>
 <body>
-<div class="app-shell">
-  <!-- Login View -->
-  <section id="view-login" class="login-wrap">
-    <div class="login-card">
-      <div class="brand-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        <span>ریاضی پایه ششم · فصل ۳ · صفحه‌های ۴۴ و ۴۵</span>
-      </div>
-      <h1>تمرین تعاملی اعداد اعشاری</h1>
-      <p class="login-desc">این یک تمرین مرحله‌به‌مرحله برای یادگیری بهتر است. بعد از هر سؤال فوراً بازخورد و راهنمایی می‌گیری و پیشرفتت خودکار برای معلم ذخیره می‌شود.</p>
-      <div class="feature-pills">
-        <div class="fp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
-          <span>۱۵ تمرین در ۵ ایستگاه</span>
-        </div>
-        <div class="fp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
-          <span>راهنمایی دومرحله‌ای</span>
-        </div>
-        <div class="fp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
-          <span>صفحه‌کلید فارسی مخصوص</span>
-        </div>
-        <div class="fp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          <span>ذخیرهٔ خودکار پیشرفت</span>
-        </div>
-      </div>
-      <label class="field-label" for="nm">نام و نام خانوادگی</label>
-      <input class="text-in" id="nm" maxlength="60" autocomplete="off" placeholder="مثلاً: سارا محمدی">
-      <div class="err-msg" id="login-err" role="alert"></div>
-      <button class="btn btn-primary" id="btn-start" type="button">
-        <span>شروع تمرین</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-    </div>
+<div class="shell">
+  <!-- Minimal Login View -->
+  <section id="view-login" class="login">
+    <svg class="login-mark" viewBox="0 0 96 96" aria-hidden="true">
+      <rect x="6" y="10" width="84" height="76" rx="22" fill="#E0F2FE" stroke="#1CB0F6" stroke-width="3"/>
+      <rect x="18" y="24" width="22" height="48" rx="6" fill="#FFFFFF" stroke="#1899D6" stroke-width="2.5"/>
+      <line x1="48" y1="20" x2="48" y2="76" stroke="#EC4899" stroke-width="4" stroke-linecap="round"/>
+      <rect x="56" y="24" width="22" height="22" rx="5" fill="#58CC02"/>
+      <rect x="56" y="50" width="22" height="22" rx="5" fill="#FACC15"/>
+    </svg>
+    <h1>اعداد اعشاری</h1>
+    <p class="login-sub">ریاضی پایه ششم</p>
+    <input class="name-in" id="nm" type="text" maxlength="60" autocomplete="off" placeholder="نام و نام خانوادگی" aria-label="نام و نام خانوادگی">
+    <div class="login-err" id="login-err" role="alert"></div>
+    <button class="btn3d" id="btn-start" type="button">شروع</button>
   </section>
 
   <!-- Practice View -->
   <section id="view-practice" class="hidden" style="display:flex;flex-direction:column;min-height:100dvh">
     <header class="topbar">
-      <div class="top-row">
-        <div class="top-meta">
-          <div class="station-lbl" id="top-station"></div>
-          <div class="counter-row">
-            <span id="top-counter"></span>
-            <span class="sync-pill" id="sync-pill" role="status" aria-live="polite"></span>
-          </div>
+      <button class="icon-btn" id="btn-map" type="button" aria-label="فهرست سؤال‌ها">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="prog-wrap">
+        <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="prog-bar">
+          <div class="prog-fill" id="prog-fill" style="width:0%"></div>
         </div>
-        <button class="map-btn" id="btn-map" type="button" aria-label="باز کردن فهرست سؤال‌ها">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>فهرست</span>
+        <span class="sync-dot" id="sync-dot" aria-label="وضعیت ذخیره"></span>
+      </div>
+      <div class="top-tools">
+        <button class="icon-btn" id="btn-hint" type="button" aria-label="راهنمایی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="صدا">
+          <span id="sound-ic"></span>
         </button>
       </div>
-      <div class="prog-track" aria-hidden="true"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
     </header>
 
-    <main class="main-scroll" id="main-scroll">
-      <article class="q-card" id="q-card"></article>
-      <div class="student-strip">
-        <span id="student-label"></span>
-        <button type="button" id="btn-switch">این من نیستم</button>
-      </div>
+    <main class="canvas" id="canvas">
+      <h2 class="q-title" id="q-title"></h2>
+      <div class="visual-stage hidden" id="visual-stage"></div>
+      <div class="stage" id="answer-stage"></div>
+      <div class="hints-area hidden" id="hints-area"></div>
     </main>
 
-    <!-- Custom Docked Math Keypad -->
-    <div class="keypad hidden" id="keypad" role="region" aria-label="صفحه‌کلید عدد اعشاری">
-      <div class="keypad-inner">
-        <div class="kp-bar">
-          <span class="kp-label" id="kp-label">عدد را وارد کن</span>
-          <button type="button" class="kp-hide" id="kp-hide">بستن صفحه‌کلید</button>
+    <!-- Single-button dock (MCQ & coloring grid) -->
+    <div class="bottom-dock hidden" id="bottom-dock">
+      <div class="bottom-dock-inner">
+        <button class="btn3d" id="btn-check-dock" type="button">بررسی</button>
+      </div>
+    </div>
+
+    <!-- Compact 5x3 Persian Math Keypad (single Check button) -->
+    <div class="keypad hidden" id="keypad" role="region" aria-label="صفحه‌کلید اعداد">
+      <div class="kp-inner" id="kp-grid"></div>
+    </div>
+
+    <!-- Slide-up Duolingo-style Feedback Drawer -->
+    <div class="drawer" id="drawer" role="status" aria-live="polite">
+      <div class="drawer-inner">
+        <div class="drawer-head">
+          <div class="drawer-title-wrap">
+            <span id="drawer-ic"></span>
+            <span id="drawer-title"></span>
+          </div>
+          <button type="button" class="reveal-link hidden" id="btn-reveal">دیدن جواب</button>
         </div>
-        <div class="kp-grid" id="kp-grid"></div>
+        <p class="drawer-msg" id="drawer-msg"></p>
+        <button type="button" class="btn3d" id="drawer-cta"></button>
       </div>
     </div>
   </section>
 
   <!-- Summary View -->
-  <section id="view-summary" class="hidden" style="padding:16px 12px 32px"></section>
+  <section id="view-summary" class="summary hidden"></section>
 
-  <!-- Question Map Bottom Sheet -->
-  <div class="sheet-backdrop hidden" id="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-title">
-    <div class="sheet-panel">
+  <!-- Menu / Question Map Sheet -->
+  <div class="backdrop hidden" id="map-modal" role="dialog" aria-modal="true" aria-label="فهرست سؤال‌ها">
+    <div class="sheet">
       <div class="sheet-head">
-        <h2 id="map-title">فهرست ۱۵ تمرین</h2>
-        <button type="button" class="close-btn" id="btn-close-map" aria-label="بستن فهرست">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <div class="sheet-meta">
+          <div class="sheet-name" id="sheet-name"></div>
+          <div class="sheet-sync" id="sheet-sync"></div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-map" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="map-grid" id="map-grid"></div>
-      <div class="legend">
-        <span class="lg-item"><span class="lg-dot" style="background:#ECFDF5;border-color:#34D399"></span>تلاش اول</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#ECFDF5;border-color:#86EFAC"></span>حل‌شده</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#FFFBEB;border-color:#FBBF24"></span>نیاز به اصلاح</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#EFF6FF;border-color:#93C5FD"></span>دیدن راه‌حل</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#fff;border-color:#D8E6FB"></span>بی‌پاسخ</span>
-      </div>
-      <button type="button" class="btn btn-ok" id="btn-finish-map">پایان تمرین و دیدن گزارش</button>
+      <button type="button" class="btn3d" id="btn-finish-map">پایان و گزارش</button>
+      <button type="button" class="sheet-link" id="btn-switch-map">تغییر نام دانش‌آموز</button>
     </div>
   </div>
 </div>
 
 <script>
-/* ===== تنظیمات اتصال به شیت جداگانه پایه ششم ===== */
 const CONFIG = { URL: 'https://script.google.com/macros/s/AKfycbxL7lmnASzEMoGX9Wj4aX7ituk_X6LGs1ChxdVYvhfElvDA8FWbdHvC4Rz1AK7zJiF95g/exec' };
 const STORAGE_KEY = 'ashar6-practice-v1';
+const SOUND_KEY = 'ashar6-sound-muted';
 
-/* ===== ابزارهای کمکی فارسی و محاسبات دقیق ===== */
-const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-const fa = s => String(s ?? '').replace(/\d/g, d => FA_DIGITS[d]);
-const en = s => String(s ?? '')
-  .replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d))
-  .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const FA = '۰۱۲۳۴۵۶۷۸۹';
+const fa = s => String(s ?? '').replace(/\d/g, d => FA[d]);
+const en = s => String(s ?? '').replace(/[۰-۹]/g, d => FA.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const normDec = s => en(s).replace(/[٫.,،]/g, '/').replace(/\s+/g, '');
 const dispDec = s => fa(normDec(s));
-const fr = (a, b, lg) => `<span class="fr${lg ? ' fr-lg' : ''}"><b>${fa(a)}</b><i>${fa(b)}</i></span>`;
-const np = t => `<span class="num-pill">${fa(t)}</span>`;
-const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; };
+const fr = (a, b, xl) => `<span class="fr${xl ? ' fr-xl' : ''}"><b>${fa(a)}</b><i>${fa(b)}</i></span>`;
+const np = t => `<span class="num-chip">${fa(t)}</span>`;
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
 
 function parseDecParts(raw) {
   const s = normDec(raw);
-  if (!s || s === '/') return null;
-  if (!/^\d+(\/\d*)?$/.test(s)) return null;
+  if (!s || s === '/' || !/^\d+(\/\d*)?$/.test(s)) return null;
   const parts = s.split('/');
   const intStr = parts[0].replace(/^0+(?=\d)/, '') || '0';
   const fracStr = parts[1] || '';
@@ -392,203 +455,322 @@ function parseDecParts(raw) {
   const fracTrim = fracStr.replace(/0+$/, '');
   return { raw: s, intStr, fracStr, fracTrim, canonical: fracTrim ? `${intStr}/${fracTrim}` : intStr };
 }
-
-function decEqValue(raw, target) {
+const decEqValue = (raw, target) => {
   const a = parseDecParts(raw), b = parseDecParts(target);
   return !!(a && b && a.canonical === b.canonical);
-}
-
-function decEqExact(raw, target) {
+};
+const decEqExact = (raw, target) => {
   const a = parseDecParts(raw), b = parseDecParts(target);
   return !!(a && b && a.intStr === b.intStr && a.fracStr === b.fracStr);
-}
-
-function parseIntVal(raw) {
+};
+const parseIntVal = raw => {
   const s = en(raw).trim();
-  if (!/^\d+$/.test(s)) return null;
-  return parseInt(s, 10);
-}
-
-/* ===== آیکون‌های SVG ===== */
-const ICONS = {
-  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
-  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>',
-  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
-  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
-  star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
-  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M18 9l-6 6M12 9l6 6"/></svg>',
-  arrowL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
-  arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
-  arrowEq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  cloudOk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M9.5 14l2 2 4-4"/></svg>',
-  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
-  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
+  return /^\d+$/.test(s) ? parseInt(s, 10) : null;
 };
 
-/* ===== ترسیم شکل‌های SVG دقیق کتاب درسی ===== */
-function svgGrid100(opts) {
-  const { x = 0, y = 0, size = 120, filled = () => false, fill = '#34D399', stroke = '#64748B', border = '#334155', interactive = false, strongFive = false } = opts;
+/* ===== SVG Icons ===== */
+const IC = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  star: '<svg class="star-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M18 9l-6 6M12 9l6 6"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+  arrowEq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  volOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+  volOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 3h12v7a6 6 0 0 1-12 0V3z"/><path d="M12 16v5M8 21h8"/></svg>'
+};
+
+/* ===== Web Audio API Synth Sound Effects ===== */
+const Sound = (() => {
+  let ctx = null, unlocked = false, muted = false;
+  try { muted = localStorage.getItem(SOUND_KEY) === '1'; } catch (e) {}
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  // iOS Safari requires unlocking Web Audio inside a user gesture with a silent buffer.
+  function unlock() {
+    if (unlocked) return;
+    const c = ensure();
+    if (!c) return;
+    unlocked = true;
+    try {
+      const buf = c.createBuffer(1, 1, 22050);
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      src.connect(c.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+
+  function tone(freq0, freq1, dur, vol, type = 'sine', delay = 0) {
+    if (muted) return;
+    const c = ensure();
+    if (!c) return;
+    const t = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq0, t);
+    if (freq1 !== freq0) osc.frequency.exponentialRampToValueAtTime(freq1, t + dur);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  return {
+    isMuted: () => muted,
+    toggle() {
+      muted = !muted;
+      try { localStorage.setItem(SOUND_KEY, muted ? '1' : '0'); } catch (e) {}
+      if (!muted) { unlock(); tone(587.33, 587.33, 0.08, 0.12, 'triangle'); }
+      return muted;
+    },
+    unlock,
+    tap: () => tone(520, 260, 0.028, 0.11, 'sine'),
+    del: () => tone(240, 145, 0.032, 0.09, 'sine'),
+    paint(count) {
+      const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+      const f = scale[Math.abs(count || 0) % scale.length];
+      tone(f, f * 1.01, 0.075, 0.1, 'triangle');
+    },
+    hint() {
+      tone(660, 660, 0.12, 0.12, 'sine', 0);
+      tone(880, 880, 0.18, 0.11, 'sine', 0.09);
+    },
+    correct(streak = 1) {
+      tone(523.25, 523.25, 0.14, 0.16, 'triangle', 0);
+      tone(659.25, 659.25, 0.16, 0.16, 'triangle', 0.065);
+      tone(783.99, 783.99, 0.24, 0.17, 'triangle', 0.13);
+      if (streak >= 3) tone(1046.5, 1046.5, 0.28, 0.14, 'sine', 0.2);
+    },
+    wrong() {
+      if (muted) return;
+      const c = ensure();
+      if (!c) return;
+      [0, 0.11].forEach((d, idx) => {
+        const t = c.currentTime + d;
+        const osc = c.createOscillator();
+        const flt = c.createBiquadFilter();
+        const gain = c.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(idx === 0 ? 190 : 150, t);
+        osc.frequency.exponentialRampToValueAtTime(idx === 0 ? 155 : 120, t + 0.1);
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(420, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.14, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+        osc.connect(flt); flt.connect(gain); gain.connect(c.destination);
+        osc.start(t); osc.stop(t + 0.14);
+      });
+    },
+    complete() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+        tone(f, f, i === 4 ? 0.45 : 0.16, 0.15, i === 4 ? 'sine' : 'triangle', i * 0.065);
+      });
+    }
+  };
+})();
+
+/* ===== Haptics + Visual Fallback ===== */
+const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function vibrate(pattern) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
+
+function pulseAnim(el, cls) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove('anim-pop', 'anim-shake');
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+function burstConfetti(cx, cy, count = 12) {
+  if (reducedMotion()) return;
+  const layer = document.createElement('div');
+  layer.className = 'confetti-burst';
+  const colors = ['#58CC02', '#1CB0F6', '#FACC15', '#EC4899', '#A855F7'];
+  const x = cx ?? window.innerWidth / 2;
+  const y = cy ?? window.innerHeight * 0.62;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'cf-dot';
+    const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+    const dist = 65 + Math.random() * 85;
+    dot.style.left = `${x - 5}px`;
+    dot.style.top = `${y - 5}px`;
+    dot.style.background = colors[i % colors.length];
+    dot.style.setProperty('--tx', `${Math.cos(ang) * dist}px`);
+    dot.style.setProperty('--ty', `${Math.sin(ang) * dist - 40}px`);
+    dot.style.setProperty('--rot', `${(Math.random() - 0.5) * 320}deg`);
+    layer.appendChild(dot);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 750);
+}
+
+const Haptics = {
+  tap: () => vibrate(10),
+  correct(el) {
+    vibrate([25, 45, 35]);
+    pulseAnim(el, 'anim-pop');
+    const r = el ? el.getBoundingClientRect() : null;
+    burstConfetti(r ? r.left + r.width / 2 : undefined, r ? r.top + r.height / 2 : undefined, 12);
+  },
+  wrong(el) {
+    vibrate([70, 35, 70]);
+    pulseAnim(el, 'anim-shake');
+  },
+  complete() {
+    vibrate([30, 40, 30, 40, 80]);
+    burstConfetti(window.innerWidth / 2, window.innerHeight * 0.28, 22);
+  }
+};
+
+/* ===== Clean SVG Visuals ===== */
+function svgGrid100({ x = 0, y = 0, size = 120, filled = () => false, fill = '#34D399', stroke = '#94A3B8', border = '#334155', interactive = false, strongFive = false }) {
   const step = size / 10;
   let o = '';
   for (let r = 0; r < 10; r++) {
     for (let c = 0; c < 10; c++) {
       const idx = c * 10 + r;
-      const isOn = filled(r, c, idx);
-      o += `<rect x="${(x + c * step).toFixed(2)}" y="${(y + r * step).toFixed(2)}" width="${step.toFixed(2)}" height="${step.toFixed(2)}" fill="${isOn ? fill : '#FFFFFF'}" stroke="${stroke}" stroke-width="${interactive ? 0.9 : 0.7}"${interactive ? ` data-cell="${idx}"` : ''}/>`;
+      const on = filled(r, c, idx);
+      o += `<rect x="${(x + c * step).toFixed(2)}" y="${(y + r * step).toFixed(2)}" width="${step.toFixed(2)}" height="${step.toFixed(2)}" fill="${on ? fill : '#FFFFFF'}" stroke="${stroke}" stroke-width="${interactive ? 0.9 : 0.7}"${interactive ? ` data-cell="${idx}"` : ''}/>`;
     }
   }
   if (strongFive) {
     o += `<line x1="${x + size / 2}" y1="${y}" x2="${x + size / 2}" y2="${y + size}" stroke="#475569" stroke-width="1.6" pointer-events="none"/>`;
     o += `<line x1="${x}" y1="${y + size / 2}" x2="${x + size}" y2="${y + size / 2}" stroke="#475569" stroke-width="1.6" pointer-events="none"/>`;
   }
-  o += `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="none" stroke="${border}" stroke-width="${interactive ? 1.8 : 1.3}" pointer-events="none"/>`;
+  o += `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="none" stroke="${border}" stroke-width="${interactive ? 2 : 1.5}" pointer-events="none"/>`;
   return o;
 }
 
-function visualQ4() {
-  // 1 unit reference + dashed line + 26/100 shaded (2 full columns + 6 cells).
-  const unit = svgGrid100({ x: 8, y: 18, size: 78, fill: '#E2E8F0', stroke: '#94A3B8', border: '#475569' });
-  const main = svgGrid100({
-    x: 118, y: 10, size: 132, fill: '#6EE7B7', stroke: '#64748B', border: '#0F766E', strongFive: true,
-    filled: (r, c) => c < 2 || (c === 2 && r < 6)
-  });
-  return `<svg viewBox="0 0 264 152" role="img" aria-label="شبکه صدمی که ۲۶ خانه از ۱۰۰ خانه آن رنگ شده است">
-    ${unit}
-    <text x="47" y="114" font-size="12" font-weight="700" text-anchor="middle" fill="#475569" font-family="Vazirmatn,Tahoma">۱ واحد</text>
-    <line x1="101" y1="10" x2="101" y2="142" stroke="#DB2777" stroke-width="2" stroke-dasharray="5 4"/>
-    ${main}
-  </svg>`;
-}
+const visualQ4 = () => `<svg viewBox="0 0 256 144" role="img" aria-label="۲۶ خانه از ۱۰۰ خانه رنگ شده">
+  ${svgGrid100({ x: 6, y: 20, size: 74, fill: '#E2E8F0', stroke: '#94A3B8', border: '#475569' })}
+  <text x="43" y="112" font-size="12" font-weight="800" text-anchor="middle" fill="#64748B" font-family="Vazirmatn,Tahoma">۱ واحد</text>
+  <line x1="95" y1="10" x2="95" y2="134" stroke="#EC4899" stroke-width="2.2" stroke-dasharray="5 4"/>
+  ${svgGrid100({ x: 112, y: 6, size: 132, fill: '#4ADE80', stroke: '#64748B', border: '#166534', strongFive: true, filled: (r, c) => c < 2 || (c === 2 && r < 6) })}
+</svg>`;
 
-function visualQ5(cells) {
+const visualQ5 = cells => {
   const set = new Set(cells || []);
-  return `<div class="grid10-wrap">
-    <svg viewBox="0 0 220 220" role="img" aria-label="شبکه ده در ده برای رنگ‌آمیزی صدم‌ها">
-      ${svgGrid100({ x: 6, y: 6, size: 208, fill: '#2563EB', stroke: '#94A3B8', border: '#1E3A8A', interactive: true, strongFive: true, filled: (r, c, idx) => set.has(idx) })}
+  return `<div class="g10-box">
+    <svg id="g10-svg" viewBox="0 0 220 220" role="img" aria-label="شبکه صدتایی برای رنگ‌آمیزی">
+      ${svgGrid100({ x: 6, y: 6, size: 208, fill: '#1CB0F6', stroke: '#94A3B8', border: '#0369A1', interactive: true, strongFive: true, filled: (r, c, idx) => set.has(idx) })}
     </svg>
   </div>`;
-}
+};
 
-function visualQ6() {
-  // 2 whole 10x10 flats + 4 ten-strips + 5 small squares.
-  const f1 = svgGrid100({ x: 6, y: 20, size: 78, filled: () => true, fill: '#FDBA74', stroke: '#C2410C', border: '#9A3412' });
-  const f2 = svgGrid100({ x: 92, y: 20, size: 78, filled: () => true, fill: '#FDBA74', stroke: '#C2410C', border: '#9A3412' });
+const visualQ6 = () => {
+  const f1 = svgGrid100({ x: 4, y: 12, size: 76, filled: () => true, fill: '#FDBA74', stroke: '#C2410C', border: '#9A3412' });
+  const f2 = svgGrid100({ x: 88, y: 12, size: 76, filled: () => true, fill: '#FDBA74', stroke: '#C2410C', border: '#9A3412' });
   let strips = '';
   for (let c = 0; c < 4; c++) {
-    const sx = 182 + c * 15;
-    for (let r = 0; r < 10; r++) {
-      strips += `<rect x="${sx}" y="${20 + r * 7.8}" width="7.8" height="7.8" fill="#FDBA74" stroke="#9A3412" stroke-width="0.7"/>`;
-    }
+    for (let r = 0; r < 10; r++) strips += `<rect x="${178 + c * 15}" y="${12 + r * 7.6}" width="7.6" height="7.6" fill="#FDBA74" stroke="#9A3412" stroke-width="0.65"/>`;
   }
   let dots = '';
-  for (let i = 0; i < 5; i++) {
-    dots += `<rect x="${252 + i * 11}" y="22" width="8.5" height="8.5" fill="#FDBA74" stroke="#9A3412" stroke-width="0.9"/>`;
-  }
-  return `<svg viewBox="0 0 314 120" role="img" aria-label="دو واحد کامل، چهار نوار دهمی و پنج مربع کوچک صدمی">
+  for (let i = 0; i < 5; i++) dots += `<rect x="${248 + i * 11.5}" y="14" width="8.5" height="8.5" fill="#FDBA74" stroke="#9A3412" stroke-width="0.85"/>`;
+  return `<svg viewBox="0 0 310 108" role="img" aria-label="۲ واحد، ۴ دهم و ۵ صدم">
     ${f1}${f2}${strips}${dots}
-    <text x="88" y="114" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9A3412" font-family="Vazirmatn,Tahoma">۲ واحد</text>
-    <text x="208" y="114" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9A3412" font-family="Vazirmatn,Tahoma">۴ دهم</text>
-    <text x="278" y="48" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9A3412" font-family="Vazirmatn,Tahoma">۵ صدم</text>
+    <text x="84" y="102" font-size="11.5" font-weight="800" text-anchor="middle" fill="#9A3412" font-family="Vazirmatn,Tahoma">۲</text>
+    <text x="204" y="102" font-size="11.5" font-weight="800" text-anchor="middle" fill="#9A3412" font-family="Vazirmatn,Tahoma">۴ دهم</text>
+    <text x="275" y="40" font-size="11.5" font-weight="800" text-anchor="middle" fill="#9A3412" font-family="Vazirmatn,Tahoma">۵ صدم</text>
   </svg>`;
-}
+};
 
-function visualQ7() {
-  // Isometric 1000-cube (1 whole) + 3 hundred-plates + 6 tiny unit cubes.
-  let cube = '';
-  const x0 = 14, y0 = 36, s = 68, dx = 22, dy = -16;
-  cube += `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#86EFAC" stroke="#166534" stroke-width="1.3"/>`;
-  cube += `<polygon points="${x0},${y0} ${x0 + s},${y0} ${x0 + s + dx},${y0 + dy} ${x0 + dx},${y0 + dy}" fill="#DCFCE7" stroke="#166534" stroke-width="1.3"/>`;
-  cube += `<polygon points="${x0 + s},${y0} ${x0 + s + dx},${y0 + dy} ${x0 + s + dx},${y0 + dy + s} ${x0 + s},${y0 + s}" fill="#22C55E" stroke="#166534" stroke-width="1.3"/>`;
+const visualQ7 = () => {
+  const x0 = 14, y0 = 32, s = 66, dx = 20, dy = -15;
+  let cube = `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#86EFAC" stroke="#166534" stroke-width="1.3"/>
+    <polygon points="${x0},${y0} ${x0 + s},${y0} ${x0 + s + dx},${y0 + dy} ${x0 + dx},${y0 + dy}" fill="#DCFCE7" stroke="#166534" stroke-width="1.3"/>
+    <polygon points="${x0 + s},${y0} ${x0 + s + dx},${y0 + dy} ${x0 + s + dx},${y0 + dy + s} ${x0 + s},${y0 + s}" fill="#22C55E" stroke="#166534" stroke-width="1.3"/>`;
   for (let i = 1; i < 10; i++) {
     const p = i * s / 10;
-    cube += `<line x1="${x0 + p}" y1="${y0}" x2="${x0 + p}" y2="${y0 + s}" stroke="#166534" stroke-width="0.45" opacity="0.7"/>`;
-    cube += `<line x1="${x0}" y1="${y0 + p}" x2="${x0 + s}" y2="${y0 + p}" stroke="#166534" stroke-width="0.45" opacity="0.7"/>`;
-    const tx = x0 + dx * (i / 10), ty = y0 + dy * (i / 10);
-    cube += `<line x1="${tx}" y1="${ty}" x2="${tx + s}" y2="${ty}" stroke="#166534" stroke-width="0.4" opacity="0.6"/>`;
-    cube += `<line x1="${x0 + p}" y1="${y0}" x2="${x0 + p + dx}" y2="${y0 + dy}" stroke="#166534" stroke-width="0.4" opacity="0.6"/>`;
-    const rx = x0 + s + dx * (i / 10), ry = y0 + dy * (i / 10);
-    cube += `<line x1="${rx}" y1="${ry}" x2="${rx}" y2="${ry + s}" stroke="#166534" stroke-width="0.4" opacity="0.6"/>`;
-    cube += `<line x1="${x0 + s}" y1="${y0 + p}" x2="${x0 + s + dx}" y2="${y0 + p + dy}" stroke="#166534" stroke-width="0.4" opacity="0.6"/>`;
+    cube += `<line x1="${x0 + p}" y1="${y0}" x2="${x0 + p}" y2="${y0 + s}" stroke="#166534" stroke-width="0.45" opacity=".65"/>
+      <line x1="${x0}" y1="${y0 + p}" x2="${x0 + s}" y2="${y0 + p}" stroke="#166534" stroke-width="0.45" opacity=".65"/>`;
   }
-  const drawPlate = (px, py) => {
-    let g = `<rect x="${px}" y="${py}" width="50" height="50" fill="#86EFAC" stroke="#166534" stroke-width="1"/>`;
-    g += `<polygon points="${px},${py} ${px + 50},${py} ${px + 56},${py - 5} ${px + 6},${py - 5}" fill="#DCFCE7" stroke="#166534" stroke-width="0.8"/>`;
-    g += `<polygon points="${px + 50},${py} ${px + 56},${py - 5} ${px + 56},${py + 45} ${px + 50},${py + 50}" fill="#22C55E" stroke="#166534" stroke-width="0.8"/>`;
+  const plate = (px, py) => {
+    let g = `<rect x="${px}" y="${py}" width="48" height="48" fill="#86EFAC" stroke="#166534" stroke-width="1"/>
+      <polygon points="${px},${py} ${px + 48},${py} ${px + 54},${py - 5} ${px + 6},${py - 5}" fill="#DCFCE7" stroke="#166534" stroke-width="0.8"/>
+      <polygon points="${px + 48},${py} ${px + 54},${py - 5} ${px + 54},${py + 43} ${px + 48},${py + 48}" fill="#22C55E" stroke="#166534" stroke-width="0.8"/>`;
     for (let i = 1; i < 10; i++) {
-      g += `<line x1="${px + i * 5}" y1="${py}" x2="${px + i * 5}" y2="${py + 50}" stroke="#166534" stroke-width="0.35" opacity="0.65"/>`;
-      g += `<line x1="${px}" y1="${py + i * 5}" x2="${px + 50}" y2="${py + i * 5}" stroke="#166534" stroke-width="0.35" opacity="0.65"/>`;
+      g += `<line x1="${px + i * 4.8}" y1="${py}" x2="${px + i * 4.8}" y2="${py + 48}" stroke="#166534" stroke-width="0.35" opacity=".6"/>
+        <line x1="${px}" y1="${py + i * 4.8}" x2="${px + 48}" y2="${py + i * 4.8}" stroke="#166534" stroke-width="0.35" opacity=".6"/>`;
     }
     return g;
   };
-  let unitCubes = '';
+  let unit = '';
   for (let i = 0; i < 6; i++) {
-    const ux = 266 + (i % 2) * 18, uy = 86 - Math.floor(i / 2) * 18;
-    unitCubes += `<rect x="${ux}" y="${uy}" width="9" height="9" fill="#86EFAC" stroke="#166534" stroke-width="0.8"/>`;
-    unitCubes += `<polygon points="${ux},${uy} ${ux + 9},${uy} ${ux + 12},${uy - 3} ${ux + 3},${uy - 3}" fill="#DCFCE7" stroke="#166534" stroke-width="0.7"/>`;
-    unitCubes += `<polygon points="${ux + 9},${uy} ${ux + 12},${uy - 3} ${ux + 12},${uy + 6} ${ux + 9},${uy + 9}" fill="#22C55E" stroke="#166534" stroke-width="0.7"/>`;
+    const ux = 262 + (i % 2) * 18, uy = 82 - Math.floor(i / 2) * 17;
+    unit += `<rect x="${ux}" y="${uy}" width="9" height="9" fill="#86EFAC" stroke="#166534" stroke-width="0.8"/>
+      <polygon points="${ux},${uy} ${ux + 9},${uy} ${ux + 12},${uy - 3} ${ux + 3},${uy - 3}" fill="#DCFCE7" stroke="#166534" stroke-width="0.7"/>
+      <polygon points="${ux + 9},${uy} ${ux + 12},${uy - 3} ${ux + 12},${uy + 6} ${ux + 9},${uy + 9}" fill="#22C55E" stroke="#166534" stroke-width="0.7"/>`;
   }
-  return `<svg viewBox="0 0 314 134" role="img" aria-label="یک مکعب هزارتایی کامل، سه صفحه صدتایی و شش مکعب کوچک واحد">
-    ${cube}
-    ${drawPlate(124, 52)}${drawPlate(142, 42)}${drawPlate(160, 32)}
-    ${unitCubes}
-    <text x="58" y="124" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534" font-family="Vazirmatn,Tahoma">۱ واحد کامل</text>
-    <text x="172" y="124" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534" font-family="Vazirmatn,Tahoma">۳ صفحه (۳ دهم)</text>
-    <text x="280" y="124" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534" font-family="Vazirmatn,Tahoma">۶ هزارم</text>
+  return `<svg viewBox="0 0 310 122" role="img" aria-label="۱ مکعب کامل، ۳ صفحه صدمی و ۶ مکعب هزارمی">
+    ${cube}${plate(122, 48)}${plate(140, 38)}${plate(158, 28)}${unit}
+    <text x="56" y="114" font-size="11.5" font-weight="800" text-anchor="middle" fill="#166534" font-family="Vazirmatn,Tahoma">۱ واحد</text>
+    <text x="170" y="114" font-size="11.5" font-weight="800" text-anchor="middle" fill="#166534" font-family="Vazirmatn,Tahoma">۳ دهم</text>
+    <text x="276" y="114" font-size="11.5" font-weight="800" text-anchor="middle" fill="#166534" font-family="Vazirmatn,Tahoma">۶ هزارم</text>
   </svg>`;
-}
+};
 
-function visualQ8() {
-  const g100 = svgGrid100({ x: 16, y: 12, size: 96, fill: '#A78BFA', stroke: '#7C3AED', border: '#5B21B6', filled: (r, c) => c < 7 });
+const visualQ8 = () => {
+  const g100 = svgGrid100({ x: 14, y: 8, size: 94, fill: '#A78BFA', stroke: '#7C3AED', border: '#5B21B6', filled: (r, c) => c < 7 });
   let g10 = '';
-  for (let c = 0; c < 10; c++) {
-    g10 += `<rect x="${168 + c * 9.6}" y="12" width="9.6" height="96" fill="${c < 7 ? '#A78BFA' : '#FFFFFF'}" stroke="#5B21B6" stroke-width="0.9"/>`;
-  }
-  return `<svg viewBox="0 0 282 132" role="img" aria-label="مقایسه ۷۰ صدم و ۷ دهم با مساحت برابر">
-    ${g100}
-    <text x="140" y="68" font-size="24" font-weight="800" text-anchor="middle" fill="#475569" font-family="Vazirmatn,Tahoma">=</text>
-    ${g10}
-    <text x="64" y="126" font-size="12" font-weight="700" text-anchor="middle" fill="#5B21B6" font-family="Vazirmatn,Tahoma">۷۰ از ۱۰۰ خانه</text>
-    <text x="216" y="126" font-size="12" font-weight="700" text-anchor="middle" fill="#5B21B6" font-family="Vazirmatn,Tahoma">۷ از ۱۰ نوار</text>
+  for (let c = 0; c < 10; c++) g10 += `<rect x="${164 + c * 9.4}" y="8" width="9.4" height="94" fill="${c < 7 ? '#A78BFA' : '#FFFFFF'}" stroke="#5B21B6" stroke-width="0.9"/>`;
+  return `<svg viewBox="0 0 272 122" role="img" aria-label="تساوی ۷۰ صدم و ۷ دهم">
+    ${g100}<text x="136" y="63" font-size="24" font-weight="900" text-anchor="middle" fill="#64748B" font-family="Vazirmatn,Tahoma">=</text>${g10}
+    <text x="61" y="117" font-size="12" font-weight="800" text-anchor="middle" fill="#5B21B6" font-family="Vazirmatn,Tahoma">۷۰ از ۱۰۰</text>
+    <text x="211" y="117" font-size="12" font-weight="800" text-anchor="middle" fill="#5B21B6" font-family="Vazirmatn,Tahoma">۷ از ۱۰</text>
   </svg>`;
-}
+};
 
-/* ===== بانک ۱۵ سؤال تمرین (۵ ایستگاه — ص ۴۴ و ۴۵) ===== */
-const STATIONS = [
-  { id: 1, title: 'ایستگاه ۱ · ارزش مکانی و خواندن' },
-  { id: 2, title: 'ایستگاه ۲ · شکل‌ها و گسترده‌نویسی' },
-  { id: 3, title: 'ایستگاه ۳ · نقش صفر سمت راست' },
-  { id: 4, title: 'ایستگاه ۴ · اعشار به کسر ساده' },
-  { id: 5, title: 'ایستگاه ۵ · کسر به عدد اعشاری' }
-];
-
+/* ===== Simplified 15-Question Bank (Pages 44–45) ===== */
 const QUESTIONS = [
   {
-    id: 1, station: 1, ref: 'ص ۴۴ · فع ۱', type: 'slots', layout: 'pv',
-    prompt: `رکورد پرتاب نیزهٔ یک ورزشکار ${np('47/38')} متر است. هر رقم را در جایگاه درست جدول ارزش مکانی بگذار.`,
+    id: 1, type: 'slots', layout: 'pv',
+    prompt: `عدد ${np('47/38')} را در جدول ارزش مکانی بگذار.`,
     slots: [
-      { id: 't', label: 'دهگان', max: 1, dec: false, autoNext: true, ph: '؟' },
-      { id: 'o', label: 'یکان', max: 1, dec: false, autoNext: true, ph: '؟' },
-      { id: 'd', label: 'دهم', max: 1, dec: false, autoNext: true, ph: '؟' },
-      { id: 'h', label: 'صدم', max: 1, dec: false, autoNext: false, ph: '؟' }
+      { id: 't', max: 1, dec: false, autoNext: true, ph: '؟' },
+      { id: 'o', max: 1, dec: false, autoNext: true, ph: '؟' },
+      { id: 'd', max: 1, dec: false, autoNext: true, ph: '؟' },
+      { id: 'h', max: 1, dec: false, autoNext: false, ph: '؟' }
     ],
     hints: [
-      'خط صورتی ممیز است: سمت چپ آن قسمت صحیح (دهگان و یکان) و سمت راست آن قسمت اعشاری (دهم و صدم) قرار دارد.',
-      'عدد ۴۷ قبل از ممیز و عدد ۳۸ بعد از ممیز است. اولین رقم بعد از ممیز دهم است.'
+      'خط صورتی جای ممیز است: چپ = عدد صحیح، راست = اعشار.',
+      '۴۷ قبل از ممیز و ۳۸ بعد از ممیز قرار می‌گیرد.'
     ],
-    solutionText: `دهگان: ${fa(4)} · یکان: ${fa(7)} · دهم: ${fa(3)} · صدم: ${fa(8)}`,
+    solutionText: `دهگان ${fa(4)} · یکان ${fa(7)} · دهم ${fa(3)} · صدم ${fa(8)}`,
     solutionVal: { t: '4', o: '7', d: '3', h: '8' },
     check(v) {
       const a = [v.t, v.o, v.d, v.h].map(parseIntVal);
-      if (a.some(x => x === null)) return { incomplete: true, msg: 'هر چهار خانهٔ جدول را پر کن.' };
-      if (a[0] === 4 && a[1] === 7 && a[2] === 3 && a[3] === 8) return { ok: true, msg: 'آفرین! هر رقم دقیقاً در جایگاه خودش قرار گرفت.' };
-      if (a[0] === 8 && a[1] === 3 && a[2] === 7 && a[3] === 4) return { ok: false, msg: 'جهت رقم‌ها برعکس شده! مثل خود عدد از چپ به راست بنویس: ۴۷ سمت چپ خط صورتی و ۳۸ سمت راست.' };
-      if (a[0] === 3 && a[1] === 8 && a[2] === 4 && a[3] === 7) return { ok: false, msg: 'قسمت صحیح و اعشاری جابه‌جا شده است! ۴۷ عدد صحیح است و سمت چپ خط صورتی قرار می‌گیرد.' };
-      return { ok: false, msg: 'دوباره دقت کن: قبل از ممیز یکان و دهگان، و بعد از ممیز دهم و صدم قرار دارند.' };
+      if (a.some(x => x === null)) return { incomplete: true, msg: 'هر ۴ خانهٔ جدول را پر کن.' };
+      if (a[0] === 4 && a[1] === 7 && a[2] === 3 && a[3] === 8) return { ok: true, msg: 'همهٔ رقم‌ها دقیق سر جایشان نشستند.' };
+      if (a[0] === 8 && a[1] === 3 && a[2] === 7 && a[3] === 4) return { ok: false, msg: 'برعکس نوشته‌ای؛ از چپ به راست بنویس.' };
+      if (a[0] === 3 && a[1] === 8 && a[2] === 4 && a[3] === 7) return { ok: false, msg: '۴۷ سمت چپ خط صورتی است و ۳۸ سمت راست.' };
+      return { ok: false, msg: 'چپ خط صورتی ۴۷ و راست آن ۳۸ است.' };
     }
   },
   {
-    id: 2, station: 1, ref: 'ص ۴۴ · فع ۱', type: 'mcq', cols: 1,
-    prompt: `عدد اعشاری ${np('52/09')} به حروف کدام است؟`,
+    id: 2, type: 'mcq', cols: 1,
+    prompt: `عدد ${np('52/09')} چطور خوانده می‌شود؟`,
     choices: [
       { id: 'a', label: 'پنجاه و دو و نه دهم' },
       { id: 'b', label: 'پنجاه و دو و نه صدم' },
@@ -596,337 +778,316 @@ const QUESTIONS = [
       { id: 'd', label: 'پنجاه و دو و نه هزارم' }
     ],
     hints: [
-      'برای خواندن عدد اعشاری، نام آخرین مرتبهٔ بعد از ممیز را می‌گوییم.',
-      'بعد از ممیز دو رقم (۰ و ۹) داریم؛ پس آخرین جایگاه «صدم» است.'
+      'تعداد رقم‌های بعد از ممیز اسم مرتبه را مشخص می‌کند.',
+      'بعد از ممیز ۲ رقم داریم، پس «صدم» خوانده می‌شود.'
     ],
-    solutionText: 'پنجاه و دو و نه صدم (چون رقم ۹ در دومین جایگاه بعد از ممیز است).',
+    solutionText: 'پنجاه و دو و نه صدم',
     solutionVal: 'b',
     check(v) {
-      if (!v) return { incomplete: true, msg: 'یکی از گزینه‌ها را انتخاب کن.' };
-      if (v === 'b') return { ok: true, msg: 'عالی! دو رقم بعد از ممیز یعنی «صدم»، و صفر در دهم است.' };
-      if (v === 'a') return { ok: false, msg: 'رقم ۹ در جایگاه دوم بعد از ممیز (صدم) است، نه دهم! «پنجاه و دو و نه دهم» می‌شود ۵۲/۹.' };
-      if (v === 'c') return { ok: false, msg: 'نود صدم یعنی ۵۲/۹۰ که با ۵۲/۰۹ فرق دارد؛ اینجا صفر سمت چپ رقم ۹ است.' };
-      return { ok: false, msg: 'هزارم سومین جایگاه بعد از ممیز است (۵۲/۰۰۹)، ولی اینجا فقط دو رقم بعد از ممیز داریم.' };
+      if (!v) return { incomplete: true, msg: 'یک گزینه انتخاب کن.' };
+      if (v === 'b') return { ok: true, msg: 'دو رقم بعد از ممیز یعنی «صدم».' };
+      if (v === 'a') return { ok: false, msg: '۹ دومین رقم بعد از ممیز است، یعنی صدم نه دهم.' };
+      if (v === 'c') return { ok: false, msg: 'نود صدم می‌شود ۵۲/۹۰ نه ۵۲/۰۹.' };
+      return { ok: false, msg: 'اینجا فقط دو رقم بعد از ممیز داریم، نه سه رقم.' };
     }
   },
   {
-    id: 3, station: 1, ref: 'ص ۴۴ · فع ۱', type: 'slots', layout: 'singleDec',
-    prompt: 'عدد «سی و چهار و هفت صدم» را با رقم بنویس.',
-    slotLabel: 'عدد اعشاری (برای ممیز کلید / را بزن)',
-    slots: [{ id: 'v', label: 'عدد اعشاری', max: 8, dec: true, ph: 'مثلاً 12/05' }],
+    id: 3, type: 'slots', layout: 'singleDec',
+    prompt: '«سی و چهار و هفت صدم» را با رقم بنویس.',
+    slots: [{ id: 'v', max: 8, dec: true, ph: '0/00' }],
     hints: [
-      '«صدم» یعنی بعد از ممیز باید دقیقاً ۲ رقم داشته باشیم.',
-      'قسمت صحیح ۳۴ است. چون دهم صفر است، بین ممیز و ۷ یک صفر نگهبان بگذار.'
+      '«صدم» یعنی بعد از ممیز ۲ رقم داریم.',
+      'چون دهم صفر است، بین ممیز و ۷ یک صفر بگذار.'
     ],
     solutionText: dispDec('34/07'),
     solutionVal: { v: '34/07' },
     check(v) {
-      const p = parseDecParts(v.v);
-      if (!p) return { incomplete: true, msg: 'یک عدد اعشاری کامل وارد کن.' };
-      if (decEqValue(v.v, '34/07')) return { ok: true, msg: 'درست است! صفر نگهبان در جایگاه دهم باعث شد ۷ در جایگاه صدم بماند.' };
-      if (decEqValue(v.v, '34/7')) return { ok: false, msg: 'دقت کن! ۳۴/۷ یعنی «هفت دهم». برای «هفت صدم» باید یک صفر نگهبان در دهم بگذاری.' };
-      if (decEqValue(v.v, '34/70')) return { ok: false, msg: '۳۴/۷۰ یعنی «هفتاد صدم»! رقم صفر باید سمت چپ ۷ باشد، نه سمت راست آن.' };
-      return { ok: false, msg: 'اول عدد صحیح (۳۴) را بنویس، سپس ممیز، و بعد دو رقم برای هفت صدم.' };
+      if (!parseDecParts(v.v)) return { incomplete: true, msg: 'عدد اعشاری را کامل بنویس.' };
+      if (decEqValue(v.v, '34/07')) return { ok: true, msg: 'صفر جایگاه دهم را عالی گذاشتی.' };
+      if (decEqValue(v.v, '34/7')) return { ok: false, msg: '۳۴/۷ هفت دهم است؛ برای صدم یک صفر قبل از ۷ بگذار.' };
+      if (decEqValue(v.v, '34/70')) return { ok: false, msg: 'صفر باید سمت چپ ۷ باشد تا ۷۰ نشود.' };
+      return { ok: false, msg: 'اول ۳۴، بعد ممیز، سپس دو رقم برای هفت صدم.' };
     }
   },
   {
-    id: 4, station: 2, ref: 'ص ۴۴ · فع ۲', type: 'slots', layout: 'fracAndDec',
-    prompt: 'با توجه به مربع ۱ واحدی، مقدار رنگ‌شده را هم به صورت کسر و هم به صورت عدد اعشاری بنویس.',
+    id: 4, type: 'slots', layout: 'fracAndDec',
+    prompt: 'قسمت رنگی چه کسری و چه عدد اعشاری است؟',
     visual: visualQ4,
     slots: [
-      { id: 'num', label: 'صورت کسر', max: 3, dec: false, ph: 'صورت' },
-      { id: 'den', label: 'مخرج کسر', max: 3, dec: false, ph: 'مخرج' },
-      { id: 'dec', label: 'عدد اعشاری', max: 6, dec: true, ph: '0/...' }
+      { id: 'num', max: 3, dec: false, ph: 'صورت' },
+      { id: 'den', max: 3, dec: false, ph: 'مخرج' },
+      { id: 'dec', max: 6, dec: true, ph: '0/00' }
     ],
     hints: [
-      'هر ستون کامل برابر با ۱۰ خانه (یک دهم) است. دو ستون کامل و ۶ خانهٔ دیگر رنگ شده.',
-      'تعداد کل خانه‌های رنگی ۲۶ از ۱۰۰ خانه است؛ پس مخرج ۱۰۰ و عدد اعشاری دارای دو رقم اعشار است.'
+      'هر ستون ۱۰ خانه دارد؛ ۲ ستون کامل و ۶ خانه رنگ شده.',
+      '۲۶ خانه از ۱۰۰ خانه می‌شود ۲۶/۱۰۰ و ۰/۲۶.'
     ],
-    solutionText: `کسر: ${fa(26)}/${fa(100)} (یا ${fa(13)}/${fa(50)}) · اعشار: ${dispDec('0/26')}`,
+    solutionText: `${fr(26, 100)} = ${dispDec('0/26')}`,
     solutionVal: { num: '26', den: '100', dec: '0/26' },
     check(v) {
       const n = parseIntVal(v.num), d = parseIntVal(v.den), dp = parseDecParts(v.dec);
-      if (n === null || d === null || !dp) return { incomplete: true, msg: 'هم کسر (صورت و مخرج) و هم عدد اعشاری را پر کن.' };
-      const fracOk = d > 0 && n * 100 === d * 26;
-      const decOk = decEqValue(v.dec, '0/26');
-      if (fracOk && decOk) return { ok: true, msg: 'بی‌نظیر! هم کسر و هم عدد اعشاری را درست نوشتی.' };
-      if (!fracOk && d === 10) return { ok: false, msg: 'کل مربع ۱۰۰ خانه دارد، نه ۱۰ خانه! مخرج کسر را بررسی کن.' };
-      if (!fracOk && !decOk) return { ok: false, msg: 'ستون‌ها را ۱۰تایی بشمار: ۲ ستون کامل (۲۰) به اضافهٔ ۶ خانه می‌شود ۲۶ از ۱۰۰.' };
-      if (!fracOk) return { ok: false, msg: 'عدد اعشاری درست است، اما کسر را اصلاح کن (۲۶ خانه از ۱۰۰ خانه).' };
-      if (decEqValue(v.dec, '2/6')) return { ok: false, msg: 'کسر درست است! اما عدد رنگ‌شده کمتر از ۱ واحد کامل است، پس ۲/۶ نمی‌شود.' };
-      if (decEqValue(v.dec, '26')) return { ok: false, msg: 'کسر درست است! عدد اعشاری کمتر از یک واحد است؛ قبل از ممیز صفر بگذار.' };
-      return { ok: false, msg: 'کسر درست است! حالا همین ۲۶ صدم را به شکل عدد اعشاری با صفر قبل از ممیز بنویس.' };
+      if (n === null || d === null || !dp) return { incomplete: true, msg: 'هم کسر و هم اعشار را پر کن.' };
+      const fOk = d > 0 && n * 100 === d * 26;
+      const dOk = decEqValue(v.dec, '0/26');
+      if (fOk && dOk) return { ok: true, msg: 'هر دو فرم کسری و اعشاری دقیق بود.' };
+      if (!fOk && d === 10) return { ok: false, msg: 'کل شکل ۱۰۰ خانه دارد، پس مخرج ۱۰۰ است.' };
+      if (!fOk) return { ok: false, msg: 'ستون‌ها ۱۰تایی‌اند؛ ۲۶ خانه از ۱۰۰ خانه رنگ شده.' };
+      if (decEqValue(v.dec, '2/6') || decEqValue(v.dec, '26')) return { ok: false, msg: 'شکل کمتر از ۱ واحد است؛ قبل از ممیز صفر بگذار.' };
+      return { ok: false, msg: '۲۶ صدم به اعشار می‌شود دو رقم بعد از ممیز.' };
     }
   },
   {
-    id: 5, station: 2, ref: 'ص ۴۴ · فع ۲', type: 'grid10',
-    prompt: `کل مربع ۱ واحد (۱۰۰ صدم) است. مقدار ${np('0/34')} را رنگ کن.`,
+    id: 5, type: 'grid10',
+    prompt: `مقدار ${np('0/34')} را رنگ کن.`,
     hints: [
-      'در عدد ۰/۳۴ رقم ۳ در جایگاه دهم (۳ ستون ۱۰تایی) و رقم ۴ در جایگاه صدم (۴ خانه) است.',
-      'می‌توانی ۳ بار روی دکمهٔ «+ ۱ دهم» و ۴ بار روی «+ ۱ صدم» بزنی.'
+      '۳ یعنی سه ستون کامل (دهم) و ۴ یعنی چهار خانه (صدم).',
+      'می‌توانی ۳ بار «+ ۱۰ خانه» و ۴ بار «+ ۱ خانه» بزنی.'
     ],
-    solutionText: '۳ ستون کامل (۳۰ خانه) به اضافهٔ ۴ خانه = ۳۴ خانه رنگ‌شده.',
+    solutionText: '۳ ستون کامل + ۴ خانه (۳۴ خانه)',
     solutionVal: Array.from({ length: 34 }, (_, i) => i),
     check(cells) {
-      const cnt = (cells || []).length;
-      if (cnt === 0) return { incomplete: true, msg: 'ابتدا چند خانه از شکل را رنگ کن.' };
-      if (cnt === 34) return { ok: true, msg: 'آفرین! دقیقاً ۳ دهم و ۴ صدم یعنی ۳۴ خانه را رنگ کردی.' };
-      if (cnt === 7) return { ok: false, msg: 'رقم ۳ در جایگاه «دهم» است (۳۰ خانه)، نه ۳ خانه! ۳ + ۴ = ۷ درست نیست.' };
-      if (cnt === 43) return { ok: false, msg: 'جای دهم و صدم عوض شده! ۴۳ خانه یعنی ۰/۴۳، ولی اینجا ۰/۳۴ می‌خواهیم.' };
-      if (cnt < 34) return { ok: false, msg: `مقدار رنگ‌شده کمتر از ۰/۳۴ است. ستون‌های ۱۰تایی و تک‌خانه‌ها را دوباره بشمار.` };
-      return { ok: false, msg: `مقدار رنگ‌شده بیشتر از ۰/۳۴ است. با دکمهٔ «− ۱ خانه» یا لمس خانه اضافی کم کن.` };
+      const c = (cells || []).length;
+      if (c === 0) return { incomplete: true, msg: 'روی شکل بکش یا از دکمه‌ها استفاده کن.' };
+      if (c === 34) return { ok: true, msg: '۳ دهم و ۴ صدم دقیق رنگ شد.' };
+      if (c === 7) return { ok: false, msg: 'رقم ۳ در جایگاه دهم است (۳۰ خانه)، نه ۳ خانه.' };
+      if (c === 43) return { ok: false, msg: 'جای دهم و صدم عوض شده؛ ۰/۳۴ می‌خواهیم.' };
+      return { ok: false, msg: c < 34 ? 'هنوز کم است؛ دوباره بشمار.' : 'کمی زیاد شد؛ چند خانه کم کن.' };
     }
   },
   {
-    id: 6, station: 2, ref: 'ص ۴۴ · فع ۳', type: 'slots', layout: 'expandQ6',
-    prompt: 'با توجه به شکل، گسترده و عدد اعشاری آن را کامل کن.',
+    id: 6, type: 'slots', layout: 'expandQ6',
+    prompt: 'گستردهٔ این شکل را کامل کن.',
     visual: visualQ6,
     slots: [
-      { id: 'a', label: '۴ دهم به اعشار', max: 5, dec: true, ph: '0/...' },
-      { id: 'b', label: '۵ صدم به اعشار', max: 6, dec: true, ph: '0/...' },
-      { id: 'c', label: 'جمع کل به اعشار', max: 6, dec: true, ph: '.../...' }
+      { id: 'a', max: 5, dec: true, ph: '0/0' },
+      { id: 'b', max: 6, dec: true, ph: '0/00' },
+      { id: 'c', max: 6, dec: true, ph: '0/00' }
     ],
     hints: [
-      'در گسترده‌نویسی اعشاری، هر رقم را با ارزش مکانی خودش (مثل ۰/۴ یا ۰/۰۵) می‌نویسیم.',
-      '۴ نوار دهمی می‌شود ۰/۴ و ۵ مربع کوچک می‌شود ۰/۰۵. حالا با ۲ جمعشان کن.'
+      'هر رقم را با ارزش اعشاری خودش بنویس (مثل ۰/۴ و ۰/۰۵).',
+      '۲ و ۰/۴ و ۰/۰۵ را با هم جمع کن.'
     ],
-    solutionText: `${dispDec('2 + 0/4 + 0/05 = 2/45')}`,
+    solutionText: dispDec('2 + 0/4 + 0/05 = 2/45'),
     solutionVal: { a: '0/4', b: '0/05', c: '2/45' },
     check(v) {
-      const pa = parseDecParts(v.a), pb = parseDecParts(v.b), pc = parseDecParts(v.c);
-      if (!pa || !pb || !pc) return { incomplete: true, msg: 'هر سه خانهٔ گسترده و حاصل را پر کن.' };
-      const aOk = decEqValue(v.a, '0/4'), bOk = decEqValue(v.b, '0/05'), cOk = decEqValue(v.c, '2/45');
-      if (aOk && bOk && cOk) return { ok: true, msg: 'عالی! گسترده‌نویسی اعشاری را کاملاً دقیق نوشتی.' };
-      if (decEqValue(v.a, '4') || decEqValue(v.b, '5')) return { ok: false, msg: 'فقط خود رقم را ننویس! ارزش مکانی‌شان بعد از ممیز است: ۴ دهم و ۵ صدم.' };
-      if (decEqValue(v.b, '0/5')) return { ok: false, msg: '۵ مربع کوچک برابر ۵ صدم است (۰/۰۵)، نه ۵ دهم (۰/۵)!' };
-      if (decEqValue(v.a, '0/05') && decEqValue(v.b, '0/4')) return { ok: false, msg: 'مقدارها درست است، اما برای مرتب شدن بهتر است اول ۰/۴ (دهم) و سپس ۰/۰۵ (صدم) بیاید.' };
-      return { ok: false, msg: 'دوباره بررسی کن: ۲ واحد، ۰/۴ (چهار دهم) و ۰/۰۵ (پنج صدم) با هم چه عددی می‌شوند؟' };
+      if (!parseDecParts(v.a) || !parseDecParts(v.b) || !parseDecParts(v.c)) return { incomplete: true, msg: 'هر ۳ خانه را پر کن.' };
+      if (decEqValue(v.a, '0/4') && decEqValue(v.b, '0/05') && decEqValue(v.c, '2/45')) return { ok: true, msg: 'گسترده و جمع هر دو درست است.' };
+      if (decEqValue(v.a, '4') || decEqValue(v.b, '5')) return { ok: false, msg: 'ارزش مکانی ۴ دهم و ۵ صدم را با ممیز بنویس.' };
+      if (decEqValue(v.b, '0/5')) return { ok: false, msg: '۵ مربع کوچک یعنی ۵ صدم (۰/۰۵)، نه ۰/۵.' };
+      if (decEqValue(v.a, '0/05') && decEqValue(v.b, '0/4')) return { ok: false, msg: 'اول دهم (۰/۴) و بعد صدم (۰/۰۵) را بگذار.' };
+      return { ok: false, msg: 'دو واحد، ۴ دهم و ۵ صدم می‌شود ۲/۴۵.' };
     }
   },
   {
-    id: 7, station: 2, ref: 'ص ۴۴ · فع ۳', type: 'slots', layout: 'cubeQ7',
-    prompt: 'با توجه به مکعب هزارتایی و گستردهٔ کسری زیر، حاصل را به صورت یک عدد اعشاری بنویس.',
+    id: 7, type: 'slots', layout: 'cubeQ7',
+    prompt: 'این شکل چه عدد اعشاری است؟',
     visual: visualQ7,
-    slots: [{ id: 'v', label: 'عدد اعشاری', max: 7, dec: true, ph: '1/...' }],
+    slots: [{ id: 'v', max: 7, dec: true, ph: '1/000' }],
     hints: [
-      'چون مخرج آخر ۱۰۰۰ است، بعد از ممیز باید دقیقاً ۳ رقم (دهم، صدم، هزارم) داشته باشیم.',
-      'صدم برابر صفر است؛ فراموش نکن بین ۳ (دهم) و ۶ (هزارم) یک صفر بگذاری.'
+      'مخرج آخر ۱۰۰۰ است؛ یعنی ۳ رقم بعد از ممیز داریم.',
+      'صدم صفر است؛ بین ۳ و ۶ یک صفر بگذار.'
     ],
     solutionText: dispDec('1/306'),
     solutionVal: { v: '1/306' },
     check(v) {
-      if (!parseDecParts(v.v)) return { incomplete: true, msg: 'عدد اعشاری را در خانهٔ خالی بنویس.' };
-      if (decEqValue(v.v, '1/306')) return { ok: true, msg: 'فوق‌العاده! صفر جایگاه صدم را فراموش نکردی.' };
-      if (decEqValue(v.v, '1/36')) return { ok: false, msg: 'یک صفر نگهبان جا مانده! در جایگاه صدم رقم ۰ داریم، پس باید ۳ رقم بعد از ممیز باشد.' };
-      if (decEqValue(v.v, '1/360')) return { ok: false, msg: '۱/۳۶۰ یعنی ۳ دهم و ۶ صدم؛ ولی اینجا ۶ در جایگاه هزارم است!' };
-      if (decEqValue(v.v, '1/036')) return { ok: false, msg: 'رقم ۳ در جایگاه دهم است، پس صفر باید بین ۳ و ۶ باشد نه بعد از ممیز.' };
-      return { ok: false, msg: 'تعداد دهم (۳)، صدم (۰) و هزارم (۶) را به ترتیب بعد از ممیز بنویس.' };
+      if (!parseDecParts(v.v)) return { incomplete: true, msg: 'عدد را کامل بنویس.' };
+      if (decEqValue(v.v, '1/306')) return { ok: true, msg: 'صفر جایگاه صدم را دقیق حفظ کردی.' };
+      if (decEqValue(v.v, '1/36')) return { ok: false, msg: 'جایگاه صدم خالی مانده؛ بین ۳ و ۶ صفر بگذار.' };
+      if (decEqValue(v.v, '1/360')) return { ok: false, msg: '۶ هزارم است نه صدم؛ باید ۳ رقم اعشار داشته باشد.' };
+      if (decEqValue(v.v, '1/036')) return { ok: false, msg: '۳ در دهم است، پس صفر باید بین ۳ و ۶ باشد.' };
+      return { ok: false, msg: 'دهم (۳)، صدم (۰) و هزارم (۶) را پشت هم بنویس.' };
     }
   },
   {
-    id: 8, station: 3, ref: 'ص ۴۴ و ۴۵ · کار ۱', type: 'slots', layout: 'eqQ8',
-    prompt: 'با توجه به شکل، کسر را ساده کن و تساوی عددهای اعشاری را کامل بنویس (بدون صفر اضافه در سمت راست).',
+    id: 8, type: 'slots', layout: 'eqQ8',
+    prompt: 'کسر را ساده کن و عدد اعشاری‌اش را بنویس.',
     visual: visualQ8,
     slots: [
-      { id: 'n', label: 'صورت ساده', max: 2, dec: false, ph: '؟' },
-      { id: 'd', label: 'مخرج ساده', max: 3, dec: false, ph: '؟' },
-      { id: 'e', label: 'اعشاری بدون صفر اضافه', max: 5, dec: true, ph: '0/...' }
+      { id: 'n', max: 2, dec: false, ph: '؟' },
+      { id: 'd', max: 3, dec: false, ph: '؟' },
+      { id: 'e', max: 5, dec: true, ph: '0/0' }
     ],
     hints: [
-      'صورت و مخرج کسر ۷۰/۱۰۰ هر دو بر ۱۰ بخش‌پذیرند (می‌توان یک صفر از صورت و مخرج حذف کرد).',
-      'صفر سمت راستِ بخش اعشاری مقدار عدد را عوض نمی‌کند؛ آن را حذف کن.'
+      'از صورت و مخرج ۷۰/۱۰۰ یک صفر خط بزن.',
+      'صفر سمت راستِ ۰/۷۰ را بردار تا ساده شود.'
     ],
-    solutionText: `${fa(7)}/${fa(10)} و ${dispDec('0/7')}`,
+    solutionText: `${fr(7, 10)} و ${dispDec('0/7')}`,
     solutionVal: { n: '7', d: '10', e: '0/7' },
     check(v) {
       const n = parseIntVal(v.n), d = parseIntVal(v.d), pe = parseDecParts(v.e);
-      if (n === null || d === null || !pe) return { incomplete: true, msg: 'هر سه خانهٔ خالی را پر کن.' };
-      const fracOk = n === 7 && d === 10;
-      const decOk = decEqExact(v.e, '0/7');
-      if (fracOk && decOk) return { ok: true, msg: 'درست است! ۷۰/۱۰۰ برابر ۷/۱۰ است و صفر سمت راست ۰/۷۰ تأثیری در مقدار ندارد.' };
-      if (decEqValue(v.e, '0/70') && !decOk) return { ok: false, msg: 'در سمت راست عدد اعشاری هنوز صفر اضافه مانده! آن را بردار تا ساده‌ترین شکل شود.' };
-      if (decEqValue(v.e, '0/07')) return { ok: false, msg: 'مراقب باش! ۰/۰۷ هفت صدم است و با ۰/۷۰ (هفتاد صدم) برابر نیست.' };
-      if (!fracOk && n === 70 && d === 100) return { ok: false, msg: 'کسر هنوز ساده نشده! یک صفر از صورت و یک صفر از مخرج بردار.' };
-      return { ok: false, msg: 'از صورت و مخرج ۷۰/۱۰۰ یک صفر خط بزن و معادل اعشاری بدون صفر اضافه‌اش را بنویس.' };
+      if (n === null || d === null || !pe) return { incomplete: true, msg: 'هر ۳ خانه را پر کن.' };
+      if (n === 7 && d === 10 && decEqExact(v.e, '0/7')) return { ok: true, msg: 'صفر سمت راست هیچ تغییری در مقدار نمی‌دهد.' };
+      if (decEqValue(v.e, '0/70') && !decEqExact(v.e, '0/7')) return { ok: false, msg: 'صفر اضافی سمت راستِ ۰/۷۰ را بردار.' };
+      if (decEqValue(v.e, '0/07')) return { ok: false, msg: '۰/۰۷ هفت صدم است و با ۰/۷ برابر نیست.' };
+      return { ok: false, msg: 'یک صفر از صورت و مخرج ۷۰/۱۰۰ حذف کن.' };
     }
   },
   {
-    id: 9, station: 3, ref: 'ص ۴۵ · کار ۱', type: 'slots', layout: 'eqQ9',
-    prompt: 'عدد مخلوط را ساده کن و تساوی عددهای اعشاری را بدون صفر اضافی سمت راست کامل کن.',
+    id: 9, type: 'slots', layout: 'eqQ9',
+    prompt: 'کسر را ساده کن و صفر اضافی را بردار.',
     slots: [
-      { id: 'n', label: 'صورت ساده', max: 2, dec: false, ph: '؟' },
-      { id: 'd', label: 'مخرج ساده', max: 3, dec: false, ph: '؟' },
-      { id: 'e', label: 'اعشاری ساده', max: 6, dec: true, ph: '3/...' }
+      { id: 'n', max: 2, dec: false, ph: '؟' },
+      { id: 'd', max: 3, dec: false, ph: '؟' },
+      { id: 'e', max: 6, dec: true, ph: '3/00' }
     ],
     hints: [
-      'صورت و مخرج ۴۰/۱۰۰۰ را بر ۱۰ تقسیم کن (فقط یک صفر از هر کدام حذف می‌شود).',
-      'در ۳/۰۴۰ فقط صفر سمت راستِ ۴ بی‌اثر است؛ صفر وسط (جایگاه دهم) خیلی مهم است و نباید حذف شود!'
+      'فقط یک صفر از صورت و مخرج ۴۰/۱۰۰۰ خط می‌خورد.',
+      'در ۳/۰۴۰ فقط صفر سمت راست بی‌اثر است؛ صفر وسط را پاک نکن.'
     ],
-    solutionText: `۳ و ${fa(4)}/${fa(100)} و ${dispDec('3/04')}`,
+    solutionText: `${fa(3)}${fr(4, 100)} و ${dispDec('3/04')}`,
     solutionVal: { n: '4', d: '100', e: '3/04' },
     check(v) {
       const n = parseIntVal(v.n), d = parseIntVal(v.d), pe = parseDecParts(v.e);
-      if (n === null || d === null || !pe) return { incomplete: true, msg: 'هر سه خانه را کامل کن.' };
-      if (n === 4 && d === 100 && decEqExact(v.e, '3/04')) return { ok: true, msg: 'باریکلا! فرق صفر بی‌اثر سمت راست با صفر مهمِ وسط را خوب یاد گرفتی.' };
-      if (decEqValue(v.e, '3/4')) return { ok: false, msg: 'صفرِ وسط را حذف نکن! ۳/۴ یعنی «سه و چهار دهم»، ولی این عدد «سه و چهار صدم» است.' };
-      if (d === 10) return { ok: false, msg: 'مخرج ۱۰۰۰ فقط یک صفر مشترک با صورت ۴۰ دارد؛ پس ۱۰۰۰ می‌شود ۱۰۰، نه ۱۰!' };
-      if (pe.raw === '3/040') return { ok: false, msg: 'صفر سمت راستِ رقم ۴ را حذف کن تا ساده‌ترین شکل عدد اعشاری به دست بیاید.' };
-      return { ok: false, msg: 'یک صفر از صورت و مخرج ۴۰/۱۰۰۰ حذف کن و معادل اعشاری بدون صفر سمت راست را بنویس.' };
+      if (n === null || d === null || !pe) return { incomplete: true, msg: 'هر ۳ خانه را پر کن.' };
+      if (n === 4 && d === 100 && decEqExact(v.e, '3/04')) return { ok: true, msg: 'فرق صفر وسط و صفر آخر را عالی می‌دانی.' };
+      if (decEqValue(v.e, '3/4')) return { ok: false, msg: 'صفر وسط را پاک نکن! ۳/۴ با ۳/۰۴ فرق دارد.' };
+      if (d === 10) return { ok: false, msg: 'از ۱۰۰۰ فقط یک صفر حذف می‌شود، پس ۱۰۰ می‌ماند.' };
+      if (pe.raw === '3/040') return { ok: false, msg: 'صفر سمت راست رقم ۴ را بردار.' };
+      return { ok: false, msg: '۴۰/۱۰۰۰ می‌شود ۴/۱۰۰ و اعشارش ۳/۰۴.' };
     }
   },
   {
-    id: 10, station: 3, ref: 'ص ۴۴ · فع ۴', type: 'mcq', cols: 2,
-    prompt: `کدام گزینه با ${np('0/6')} برابر <span style="color:#BE123C">نیست</span>؟`,
+    id: 10, type: 'mcq', cols: 2,
+    prompt: `کدام عدد با ${np('0/6')} برابر <span style="color:#EA2B2B">نیست</span>؟`,
     choices: [
       { id: 'a', label: dispDec('0/60') },
       { id: 'b', label: dispDec('0/600') },
       { id: 'c', label: dispDec('0/06') },
-      { id: 'd', label: fr(60, 100, true), rawHtml: true }
+      { id: 'd', label: fr(60, 100, true) }
     ],
     hints: [
-      'اضافه کردن صفر در سمت راست بخش اعشاری مقدار را تغییر نمی‌دهد.',
-      'ببین در کدام گزینه، صفر بین ممیز و رقم ۶ قرار گرفته و ارزش مکانی ۶ را عوض کرده است.'
+      'صفر در سمت راست اعشار مقدار عدد را عوض نمی‌کند.',
+      'ببین در کدام عدد، ۶ به جایگاه صدم رفته است.'
     ],
-    solutionText: `${dispDec('0/06')} (چون ۶ به جایگاه صدم رفته، نه دهم!).`,
+    solutionText: dispDec('0/06'),
     solutionVal: 'c',
     check(v) {
-      if (!v) return { incomplete: true, msg: 'یکی از گزینه‌ها را لمس کن.' };
-      if (v === 'c') return { ok: true, msg: 'کاملاً درست! در ۰/۰۶ رقم ۶ در جایگاه صدم است، پس با ۰/۶ برابر نیست.' };
-      if (v === 'a') return { ok: false, msg: '۰/۶۰ فقط یک صفر در سمت راست دارد و دقیقاً برابر ۰/۶ است! گزینه‌ای را پیدا کن که برابر نیست.' };
-      if (v === 'b') return { ok: false, msg: 'صفرهای سمت راستِ بخش اعشاری بی‌اثرند، پس ۰/۶۰۰ با ۰/۶ برابر است.' };
-      return { ok: false, msg: '۶۰ صدم برابر ۶ دهم یا همان ۰/۶ است! دنبال عددی باش که مقدار متفاوتی دارد.' };
+      if (!v) return { incomplete: true, msg: 'یک گزینه انتخاب کن.' };
+      if (v === 'c') return { ok: true, msg: 'در ۰/۰۶ رقم ۶ در جایگاه صدم است.' };
+      if (v === 'a' || v === 'b') return { ok: false, msg: 'صفر سمت راست بی‌اثر است، پس این گزینه با ۰/۶ برابر است.' };
+      return { ok: false, msg: '۶۰ صدم همان ۶ دهم یا ۰/۶ است.' };
     }
   },
   {
-    id: 11, station: 4, ref: 'ص ۴۵ · کار ۲', type: 'slots', layout: 'singleFrac',
-    prompt: `عدد اعشاری ${np('0/75')} را به صورت کسر بنویس و تا حد امکان ساده کن.`,
+    id: 11, type: 'slots', layout: 'singleFrac',
+    prompt: `${np('0/75')} را به ساده‌ترین کسر تبدیل کن.`,
     slots: [
-      { id: 'n', label: 'صورت', max: 3, dec: false, ph: 'صورت' },
-      { id: 'd', label: 'مخرج', max: 3, dec: false, ph: 'مخرج' }
+      { id: 'n', max: 3, dec: false, ph: 'صورت' },
+      { id: 'd', max: 3, dec: false, ph: 'مخرج' }
     ],
     hints: [
-      'اول ۰/۷۵ را به شکل کسر با مخرج ۱۰۰ بنویس: ۷۵/۱۰۰.',
-      '۷۵ و ۱۰۰ هر دو بر ۲۵ بخش‌پذیرند! صورت و مخرج را بر ۲۵ تقسیم کن.'
+      'اول ۷۵/۱۰۰ بنویس.',
+      'صورت و مخرج را بر ۲۵ تقسیم کن.'
     ],
-    solutionText: `${fa(75)}/${fa(100)} ← تقسیم بر ${fa(25)} ← ${fa(3)}/${fa(4)}`,
+    solutionText: fr(3, 4),
     solutionVal: { n: '3', d: '4' },
     check(v) {
       const n = parseIntVal(v.n), d = parseIntVal(v.d);
-      if (n === null || d === null || d === 0) return { incomplete: true, msg: 'صورت و مخرج کسر را کامل وارد کن.' };
+      if (n === null || d === null || d === 0) return { incomplete: true, msg: 'صورت و مخرج را بنویس.' };
       if (n * 100 === d * 75) {
-        if (gcd(n, d) > 1) {
-          return { ok: false, msg: 'مقدار کسرت درست است! اما هنوز ساده می‌شود؛ صورت و مخرج را بر عدد بزرگ‌تری تقسیم کن.' };
-        }
-        return { ok: true, msg: 'دمت گرم! کسر ۷۵/۱۰۰ را تا حد امکان ساده کردی.' };
+        if (gcd(n, d) > 1) return { ok: false, msg: 'درست است، اما هنوز ساده می‌شود؛ بر عدد بزرگ‌تری تقسیم کن.' };
+        return { ok: true, msg: 'تا حد امکان ساده شد.' };
       }
-      return { ok: false, msg: '۰/۷۵ یعنی ۷۵ صدم. اول کسر ۷۵/۱۰۰ را بساز و سپس ساده کن.' };
+      return { ok: false, msg: '۰/۷۵ برابر ۷۵/۱۰۰ است؛ آن را ساده کن.' };
     }
   },
   {
-    id: 12, station: 4, ref: 'ص ۴۵ · کار ۲', type: 'slots', layout: 'mixed',
-    prompt: `عدد اعشاری ${np('12/4')} را به صورت <u>عدد مخلوط</u> بنویس و تا حد امکان ساده کن.`,
+    id: 12, type: 'slots', layout: 'mixed',
+    prompt: `${np('12/4')} را به عدد مخلوطِ ساده تبدیل کن.`,
     slots: [
-      { id: 'w', label: 'قسمت صحیح', max: 3, dec: false, ph: 'صحیح' },
-      { id: 'n', label: 'صورت', max: 3, dec: false, ph: 'صورت' },
-      { id: 'd', label: 'مخرج', max: 3, dec: false, ph: 'مخرج' }
+      { id: 'w', max: 3, dec: false, ph: 'صحیح' },
+      { id: 'n', max: 3, dec: false, ph: 'صورت' },
+      { id: 'd', max: 3, dec: false, ph: 'مخرج' }
     ],
     hints: [
-      'عدد ۱۲ همان قسمت صحیح عدد مخلوط است؛ فقط ۰/۴ را به کسر تبدیل کن.',
-      '۰/۴ برابر ۴/۱۰ است. صورت و مخرج آن را بر ۲ تقسیم کن تا ساده شود.'
+      '۱۲ عدد صحیح است؛ فقط ۰/۴ را به کسر بنویس.',
+      '۴/۱۰ را بر ۲ ساده کن.'
     ],
-    solutionText: `${fa(12)} و ${fa(2)}/${fa(5)}`,
+    solutionText: `${fa(12)} ${fr(2, 5)}`,
     solutionVal: { w: '12', n: '2', d: '5' },
     check(v) {
-      const wRaw = v.w, n = parseIntVal(v.n), d = parseIntVal(v.d);
-      if (n === null || d === null || d === 0) return { incomplete: true, msg: 'قسمت صحیح، صورت و مخرج را کامل کن.' };
-      if (!wRaw && n * 10 === d * 124) {
-        return { ok: false, msg: 'مقدار کسرت برابر ۱۲/۴ است، اما سؤال «عدد مخلوط» خواسته! ۱۲ را در خانهٔ قسمت صحیح بنویس.' };
+      const n = parseIntVal(v.n), d = parseIntVal(v.d);
+      if (n === null || d === null || d === 0) return { incomplete: true, msg: 'همهٔ خانه‌ها را پر کن.' };
+      if (!v.w && n * 10 === d * 124) return { ok: false, msg: 'عدد مخلوط می‌خواهیم؛ ۱۲ را جدا بنویس.' };
+      const w = parseIntVal(v.w);
+      if (w === null) return { incomplete: true, msg: 'قسمت صحیح را بنویس.' };
+      if (w === 12 && n * 10 === d * 4 && n < d) {
+        if (gcd(n, d) > 1) return { ok: false, msg: 'کسر ۴/۱۰ را یک مرحلهٔ دیگر بر ۲ ساده کن.' };
+        return { ok: true, msg: 'عدد مخلوط ساده دقیق بود.' };
       }
-      const w = parseIntVal(wRaw);
-      if (w === null) return { incomplete: true, msg: 'خانهٔ قسمت صحیح را هم پر کن.' };
-      if (w === 12 && n * 10 === d * 4) {
-        if (n >= d) return { ok: false, msg: 'صورت از مخرج کوچک‌تر نیست؛ قسمت اعشاری ۰/۴ برابر ۴/۱۰ است.' };
-        if (gcd(n, d) > 1) return { ok: false, msg: 'مقدار درست است! فقط کسر ۴/۱۰ را یک مرحلهٔ دیگر بر ۲ ساده کن.' };
-        return { ok: true, msg: 'عالی! عدد مخلوط ساده را درست به دست آوردی.' };
-      }
-      return { ok: false, msg: '۱۲ عدد صحیح است و ۴ در جایگاه دهم قرار دارد (۴/۱۰). حالا ساده کن.' };
+      return { ok: false, msg: 'قسمت صحیح ۱۲ و کسر ۰/۴ ساده شده را بنویس.' };
     }
   },
   {
-    id: 13, station: 5, ref: 'ص ۴۵ · کار ۳', type: 'slots', layout: 'singleDec',
+    id: 13, type: 'slots', layout: 'singleDec',
     prompt: `کسر ${fr(38, 1000, true)} را به عدد اعشاری تبدیل کن.`,
-    slotLabel: 'عدد اعشاری',
-    slots: [{ id: 'v', label: 'عدد اعشاری', max: 7, dec: true, ph: '0/...' }],
+    slots: [{ id: 'v', max: 7, dec: true, ph: '0/000' }],
     hints: [
-      'مخرج ۱۰۰۰ سه صفر دارد؛ پس بعد از ممیز باید دقیقاً ۳ رقم داشته باشیم.',
-      'عدد ۳۸ فقط دو رقم است؛ پس یک صفر نگهبان درست بعد از ممیز و سمت چپ ۳۸ بگذار.'
+      'مخرج ۱۰۰۰ سه صفر دارد؛ یعنی ۳ رقم بعد از ممیز.',
+      'چون ۳۸ دو رقم است، قبل از آن یک صفر بگذار.'
     ],
     solutionText: dispDec('0/038'),
     solutionVal: { v: '0/038' },
     check(v) {
       if (!parseDecParts(v.v)) return { incomplete: true, msg: 'عدد اعشاری را وارد کن.' };
-      if (decEqValue(v.v, '0/038')) return { ok: true, msg: 'درست است! سه صفر مخرج یعنی سه رقم بعد از ممیز.' };
-      if (decEqValue(v.v, '0/38')) return { ok: false, msg: 'مخرج ۱۰۰۰ است (سه صفر)، ولی ۰/۳۸ فقط دو رقم اعشار دارد! یک صفر نگهبان کم است.' };
-      if (decEqValue(v.v, '0/308')) return { ok: false, msg: 'صفر را وسط ۳ و ۸ نگذار؛ باید سمت چپ عدد ۳۸ باشد.' };
-      if (decEqValue(v.v, '3/8') || decEqValue(v.v, '38')) return { ok: false, msg: 'کسر ۳۸/۱۰۰۰ از ۱ کوچک‌تر است؛ پس قسمت صحیح صفر است.' };
-      return { ok: false, msg: 'تعداد رقم‌های بعد از ممیز باید برابر تعداد صفرهای ۱۰۰۰ (سه رقم) باشد.' };
+      if (decEqValue(v.v, '0/038')) return { ok: true, msg: 'سه صفر مخرج = سه رقم بعد از ممیز.' };
+      if (decEqValue(v.v, '0/38')) return { ok: false, msg: 'یک صفر نگهبان کم است؛ باید ۳ رقم اعشار باشد.' };
+      if (decEqValue(v.v, '0/308')) return { ok: false, msg: 'صفر را قبل از ۳۸ بگذار، نه وسط آن.' };
+      return { ok: false, msg: '۳۸ هزارم یعنی ۳ رقم بعد از ممیز با قسمت صحیح ۰.' };
     }
   },
   {
-    id: 14, station: 5, ref: 'ص ۴۵ · کار ۳', type: 'slots', layout: 'mulQ14',
-    prompt: 'مخرج کسر را در ۵ ضرب کن تا به ۱۰۰ برسد و سپس عدد اعشاری آن را بنویس.',
+    id: 14, type: 'slots', layout: 'mulQ14',
+    prompt: 'مخرج را به ۱۰۰ برسان و اعشاری بنویس.',
     slots: [
-      { id: 'n', label: 'صورت جدید', max: 3, dec: false, ph: '؟' },
-      { id: 'd', label: 'مخرج جدید', max: 3, dec: false, ph: '؟' },
-      { id: 'e', label: 'عدد اعشاری', max: 6, dec: true, ph: '0/...' }
+      { id: 'n', max: 3, dec: false, ph: '؟' },
+      { id: 'd', max: 3, dec: false, ph: '؟' },
+      { id: 'e', max: 6, dec: true, ph: '0/00' }
     ],
     hints: [
-      'برای اینکه مقدار کسر عوض نشود، هم صورت (۷) و هم مخرج (۲۰) را در ۵ ضرب کن.',
-      '۷ × ۵ = ۳۵ و ۲۰ × ۵ = ۱۰۰. حالا ۳۵ صدم را به اعشار بنویس.'
+      'هم صورت (۷) و هم مخرج (۲۰) را در ۵ ضرب کن.',
+      '۳۵/۱۰۰ دو صفر در مخرج دارد، پس می‌شود ۰/۳۵.'
     ],
-    solutionText: `${fa(35)}/${fa(100)} = ${dispDec('0/35')}`,
+    solutionText: `${fr(35, 100)} = ${dispDec('0/35')}`,
     solutionVal: { n: '35', d: '100', e: '0/35' },
     check(v) {
-      const n = parseIntVal(v.n), d = parseIntVal(v.d), pe = parseDecParts(v.e);
-      if (n === null || d === null || !pe) return { incomplete: true, msg: 'هر سه خانه را پر کن.' };
-      if (n === 35 && d === 100 && decEqValue(v.e, '0/35')) return { ok: true, msg: 'آفرین! دقیقاً مثل روش کتاب درسی مخرج را به ۱۰۰ تبدیل کردی.' };
-      if (n === 7 && d === 100) return { ok: false, msg: 'فقط مخرج را ضرب کردی! صورت (۷) را هم باید در ۵ ضرب کنی تا مقدار کسر حفظ شود.' };
-      if (n === 35 && d === 100 && decEqValue(v.e, '3/5')) return { ok: false, msg: 'کسر درست است! اما مخرج ۱۰۰ دو صفر دارد، پس ۳۵/۱۰۰ می‌شود ۰/۳۵ نه ۳/۵.' };
-      if (n === 35 && d === 100 && !decEqValue(v.e, '0/35')) return { ok: false, msg: 'کسر ۳۵/۱۰۰ درست است! حالا دو رقم بعد از ممیز بنویس.' };
-      return { ok: false, msg: 'هم ۷ و هم ۲۰ را در عدد ۵ ضرب کن تا کسر هم‌ارز با مخرج ۱۰۰ بسازی.' };
+      const n = parseIntVal(v.n), d = parseIntVal(v.d);
+      if (n === null || d === null || !parseDecParts(v.e)) return { incomplete: true, msg: 'هر ۳ خانه را پر کن.' };
+      if (n === 35 && d === 100 && decEqValue(v.e, '0/35')) return { ok: true, msg: 'دقیقاً مثل روش کتاب حل کردی.' };
+      if (n === 7 && d === 100) return { ok: false, msg: 'صورت (۷) را هم در ۵ ضرب کن.' };
+      if (n === 35 && d === 100 && decEqValue(v.e, '3/5')) return { ok: false, msg: 'مخرج ۱۰۰ است؛ دو رقم اعشار بگذار (۰/۳۵).' };
+      return { ok: false, msg: '۷ و ۲۰ هر دو در ۵ ضرب می‌شوند.' };
     }
   },
   {
-    id: 15, station: 5, ref: 'ص ۴۵ · کار ۳', type: 'slots', layout: 'singleDec', challenge: true,
-    prompt: `کسر بزرگ‌تر از واحد ${fr(63, 25, true)} را به عدد اعشاری تبدیل کن. (مخرج ۲۵ را در ۴ ضرب کن تا ۱۰۰ شود)`,
-    slotLabel: 'عدد اعشاری',
-    slots: [{ id: 'v', label: 'عدد اعشاری', max: 7, dec: true, ph: '.../...' }],
+    id: 15, type: 'slots', layout: 'singleDec', challenge: true,
+    prompt: `کسر ${fr(63, 25, true)} را به عدد اعشاری تبدیل کن.`,
+    slots: [{ id: 'v', max: 7, dec: true, ph: '0/00' }],
     hints: [
-      'هم صورت (۶۳) و هم مخرج (۲۵) را در ۴ ضرب کن: مخرج می‌شود ۱۰۰.',
-      '۶۳ × ۴ = ۲۵۲؛ پس کسر می‌شود ۲۵۲/۱۰۰. مخرج ۱۰۰ دو صفر دارد، یعنی ۲ رقم از راست جدا کن و ممیز بگذار!'
+      'صورت و مخرج را در ۴ ضرب کن تا مخرج ۱۰۰ شود.',
+      '۶۳×۴ = ۲۵۲؛ از ۲۵۲ دو رقم از راست جدا کن و ممیز بگذار.'
     ],
-    solutionText: `${fa(63)}/${fa(25)} = ${fa(252)}/${fa(100)} = ${dispDec('2/52')}`,
+    solutionText: `${fr(252, 100)} = ${dispDec('2/52')}`,
     solutionVal: { v: '2/52' },
     check(v) {
       if (!parseDecParts(v.v)) return { incomplete: true, msg: 'عدد اعشاری را وارد کن.' };
-      if (decEqValue(v.v, '2/52')) return { ok: true, msg: 'شگفت‌انگیز! سؤال چالشی را هم کاملاً درست حل کردی!' };
-      if (decEqValue(v.v, '0/252')) return { ok: false, msg: 'مخرج ۱۰۰ فقط ۲ صفر دارد، نه ۳ صفر! از سمت راست عدد ۲۵۲ باید ۲ رقم بعد از ممیز باشد.' };
-      if (decEqValue(v.v, '25/2')) return { ok: false, msg: 'فقط یک رقم جدا کردی! چون مخرج ۱۰۰ است باید ۲ رقم از سمت راست بعد از ممیز بماند.' };
-      if (decEqValue(v.v, '63/25')) return { ok: false, msg: 'باید صورت و مخرج را در ۴ ضرب کنی تا مخرج ۱۰۰ شود، نه اینکه صورت و مخرج را کنار هم بگذاری.' };
-      return { ok: false, msg: 'ابتدا ۶۳ را در ۴ ضرب کن (۲۵۲)، سپس چون مخرج ۱۰۰ است دو رقم از راست ممیز بگذار.' };
+      if (decEqValue(v.v, '2/52')) return { ok: true, msg: 'سؤال چالشی را هم ترکاندی!' };
+      if (decEqValue(v.v, '0/252')) return { ok: false, msg: 'مخرج ۱۰۰ دو صفر دارد، پس ۲ رقم اعشار جدا کن.' };
+      if (decEqValue(v.v, '25/2')) return { ok: false, msg: 'فقط یک رقم جدا کردی؛ باید ۲ رقم جدا شود.' };
+      return { ok: false, msg: '۲۵ را در ۴ ضرب کن تا ۱۰۰ شود، ۶۳×۴ = ۲۵۲.' };
     }
   }
 ];
 
-/* ===== وضعیت برنامه و ذخیره محلی ===== */
+/* ===== State & Sync (100% compatible with existing Sheet) ===== */
 const freshItems = () => QUESTIONS.map(() => ({ status: 'new', attempts: 0, hints: 0, firstTry: false, val: null }));
 let state = { id: null, name: '', done: false, idx: 0, items: freshItems() };
 let activeSlotId = null;
-let keypadHidden = false;
-let lastFeedback = null; // { kind: 'ok'|'retry'|'rev', title, msg }
+let drawer = null; // null | { kind: 'ok'|'warn'|'bad'|'rev', title, msg }
+let streak = 0;
 let syncTimer = null;
 let syncState = 'idle'; // idle | saving | ok | err
-let currentView = 'login';
+let view = 'login';
 
 const $ = id => document.getElementById(id);
 
@@ -935,50 +1096,44 @@ function persist() {
 }
 
 function stats() {
-  let solved = 0, firstTry = 0, hints = 0, revealed = 0;
-  const summaryParts = [];
+  let solved = 0, firstTry = 0, hints = 0;
+  const parts = [];
   state.items.forEach((it, i) => {
     hints += it.hints;
     if (it.status === 'solved') {
       solved++;
       if (it.firstTry) firstTry++;
-      const hTag = it.hints ? `(ر${fa(it.hints)})` : '';
-      summaryParts.push(`س${fa(i + 1)}:✓${fa(it.attempts)}${hTag}`);
+      parts.push(`س${fa(i + 1)}:✓${fa(it.attempts)}${it.hints ? `(ر${fa(it.hints)})` : ''}`);
     } else if (it.status === 'revealed') {
-      revealed++;
-      summaryParts.push(`س${fa(i + 1)}:حل‌دید`);
+      parts.push(`س${fa(i + 1)}:حل‌دید`);
     } else if (it.status === 'retry') {
-      summaryParts.push(`س${fa(i + 1)}:تلاش${fa(it.attempts)}`);
+      parts.push(`س${fa(i + 1)}:تلاش${fa(it.attempts)}`);
     } else {
-      summaryParts.push(`س${fa(i + 1)}:−`);
+      parts.push(`س${fa(i + 1)}:−`);
     }
   });
-  return { solved, firstTry, hints, revealed, summary: summaryParts.join(' | ') };
+  return { solved, firstTry, hints, summary: parts.join(' | ') };
 }
 
 function updateSyncUI() {
-  const pill = $('sync-pill');
-  pill.className = 'sync-pill';
-  if (!CONFIG.URL) {
-    pill.innerHTML = `${ICONS.cloud}<span>ذخیرهٔ محلی</span>`;
-    return;
-  }
-  if (syncState === 'saving') {
-    pill.innerHTML = `${ICONS.cloud}<span>در حال ذخیره…</span>`;
-  } else if (syncState === 'ok') {
-    pill.classList.add('ok');
-    pill.innerHTML = `${ICONS.cloudOk}<span>ذخیره شد ✓</span>`;
-  } else if (syncState === 'err') {
-    pill.classList.add('err');
-    pill.innerHTML = `${ICONS.alert}<span>خطا در اتصال</span>`;
-  } else {
-    pill.innerHTML = `${ICONS.cloud}<span>آماده</span>`;
-  }
+  const dot = $('sync-dot');
+  const txt = $('sheet-sync');
+  dot.className = 'sync-dot';
+  txt.className = 'sheet-sync';
+  const map = {
+    idle: ['', 'آمادهٔ ذخیره'],
+    saving: ['saving', 'در حال ذخیره…'],
+    ok: ['ok', 'ذخیره شد ✓'],
+    err: ['err', 'خطا در اتصال به شیت']
+  };
+  const [cls, label] = map[syncState] || map.idle;
+  if (cls) { dot.classList.add(cls); txt.classList.add(cls); }
+  dot.setAttribute('aria-label', label);
+  txt.textContent = label;
 }
 
 async function sendToSheet(mode) {
-  if (!state.id) return false;
-  if (!CONFIG.URL) { syncState = 'idle'; updateSyncUI(); return false; }
+  if (!state.id || !CONFIG.URL) return false;
   const st = stats();
   const payload = {
     id: state.id,
@@ -995,9 +1150,8 @@ async function sendToSheet(mode) {
   const opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) };
   try {
     const r = await fetch(CONFIG.URL, opts);
-    const t = await r.text();
-    if (t.trim() === 'ok') { syncState = 'ok'; updateSyncUI(); return true; }
-    throw new Error('bad-response');
+    if ((await r.text()).trim() === 'ok') { syncState = 'ok'; updateSyncUI(); return true; }
+    throw 0;
   } catch (e) {
     try {
       await fetch(CONFIG.URL, { ...opts, mode: 'no-cors' });
@@ -1016,10 +1170,10 @@ function queueSync() {
   persist();
   if (state.done) return;
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => sendToSheet('progress'), 700);
+  syncTimer = setTimeout(() => sendToSheet('progress'), 650);
 }
 
-/* ===== خواندن و نوشتن مقدار سؤال فعال ===== */
+/* ===== Helpers for Question Rendering ===== */
 function ensureVal(q, it) {
   if (q.type === 'slots') {
     if (!it.val || typeof it.val !== 'object') it.val = {};
@@ -1028,6 +1182,12 @@ function ensureVal(q, it) {
     if (!Array.isArray(it.val)) it.val = [];
   }
   return it.val;
+}
+
+function hasInput(q, val) {
+  if (q.type === 'mcq') return !!val;
+  if (q.type === 'grid10') return Array.isArray(val) && val.length > 0;
+  return q.slots.some(s => String(val[s.id] || '').length > 0);
 }
 
 function slotHtml(q, s, it) {
@@ -1039,11 +1199,11 @@ function slotHtml(q, s, it) {
   else if (q.layout === 'eqQ8' || q.layout === 'eqQ9' || q.layout === 'mulQ14') cls.push(s.dec ? '' : 'sm');
   if (!val) cls.push('empty');
   if (!locked && activeSlotId === s.id) cls.push('active');
-  if (it.status === 'solved' || it.status === 'revealed') cls.push('ok');
-  return `<div class="${cls.join(' ')}" role="textbox" tabindex="${locked ? -1 : 0}" data-slot="${s.id}" data-ph="${s.ph || '؟'}" aria-label="${s.label}" aria-readonly="true">${val ? dispDec(val) : ''}</div>`;
+  if (locked) cls.push('ok');
+  return `<div class="${cls.join(' ')}" role="textbox" tabindex="${locked ? -1 : 0}" data-slot="${s.id}" data-ph="${s.ph}" aria-readonly="true">${val ? dispDec(val) : ''}</div>`;
 }
 
-function renderInputArea(q, it) {
+function renderStage(q, it) {
   const locked = it.status === 'solved' || it.status === 'revealed';
   const val = ensureVal(q, it);
 
@@ -1051,198 +1211,204 @@ function renderInputArea(q, it) {
     return `<div class="choices${q.cols === 2 ? ' cols-2' : ''}" role="radiogroup">
       ${q.choices.map(ch => {
         const sel = val === ch.id;
-        const cCls = ['choice-btn'];
-        if (sel && (it.status === 'solved' || it.status === 'revealed')) cCls.push('ok');
-        else if (sel && it.status === 'retry') cCls.push('bad');
-        else if (sel) cCls.push('selected');
-        const dotInner = (sel && (it.status === 'solved' || it.status === 'revealed')) ? ICONS.check : (sel && it.status === 'retry' ? '×' : '');
-        return `<button type="button" class="${cCls.join(' ')}" data-choice="${ch.id}" ${locked ? 'disabled' : ''} role="radio" aria-checked="${sel}">
-          <span>${ch.label}</span>
-          ${q.cols === 2 ? '' : `<span class="choice-dot" aria-hidden="true">${dotInner}</span>`}
-        </button>`;
+        const c = ['choice'];
+        if (sel && locked) c.push('ok');
+        else if (sel && it.status === 'retry' && drawer) c.push('bad');
+        else if (sel) c.push('sel');
+        return `<button type="button" class="${c.join(' ')}" data-choice="${ch.id}" ${locked ? 'disabled' : ''} role="radio" aria-checked="${sel}">${ch.label}</button>`;
       }).join('')}
     </div>`;
   }
 
   if (q.type === 'grid10') {
     return `${visualQ5(val)}
-      <div class="grid10-controls">
-        <button type="button" class="ctl-btn add-ten" data-grid-op="add10" ${locked ? 'disabled' : ''}>+ ۱ دهم (۱۰ خانه)</button>
-        <button type="button" class="ctl-btn add-one" data-grid-op="add1" ${locked ? 'disabled' : ''}>+ ۱ صدم (۱ خانه)</button>
-        <button type="button" class="ctl-btn" data-grid-op="sub1" ${locked ? 'disabled' : ''}>− ۱ خانه</button>
-        <button type="button" class="ctl-btn" data-grid-op="clear" ${locked ? 'disabled' : ''}>پاک کردن همه</button>
-      </div>
-      <div class="visual-cap">می‌توانی مستقیم روی خانه‌ها بزنی یا از دکمه‌های بالا کمک بگیری.</div>`;
+      <div class="g10-bar">
+        <button type="button" class="g10-btn ten" data-grid-op="add10" ${locked ? 'disabled' : ''}>+ ۱۰ خانه</button>
+        <button type="button" class="g10-btn one" data-grid-op="add1" ${locked ? 'disabled' : ''}>+ ۱ خانه</button>
+        <button type="button" class="g10-btn ic" data-grid-op="sub1" aria-label="کم کردن یک خانه" ${locked ? 'disabled' : ''}>${IC.undo}</button>
+        <button type="button" class="g10-btn ic" data-grid-op="clear" aria-label="پاک کردن" ${locked ? 'disabled' : ''}>${IC.trash}</button>
+      </div>`;
   }
 
   if (q.layout === 'pv') {
     const [t, o, d, h] = q.slots;
-    return `<div class="pv-wrap">
-      <div class="pv-grid">
-        <div class="pv-head">دهگان</div>
-        <div class="pv-head">یکان</div>
-        <div class="pv-line"></div>
-        <div class="pv-head">دهم</div>
-        <div class="pv-head">صدم</div>
-        <div class="pv-cell">${slotHtml(q, t, it)}</div>
-        <div class="pv-cell no-br">${slotHtml(q, o, it)}</div>
-        <div class="pv-line"></div>
-        <div class="pv-cell">${slotHtml(q, d, it)}</div>
-        <div class="pv-cell no-br">${slotHtml(q, h, it)}</div>
-      </div>
-    </div>
-    <div class="pv-sep-note">خط صورتی نشانهٔ ممیز (/) است</div>`;
+    return `<div class="pv-wrap"><div class="pv-grid">
+      <div class="pv-head">دهگان</div><div class="pv-head">یکان</div><div class="pv-line"></div><div class="pv-head">دهم</div><div class="pv-head">صدم</div>
+      <div class="pv-cell">${slotHtml(q, t, it)}</div>
+      <div class="pv-cell no-br">${slotHtml(q, o, it)}</div>
+      <div class="pv-line"></div>
+      <div class="pv-cell">${slotHtml(q, d, it)}</div>
+      <div class="pv-cell no-br">${slotHtml(q, h, it)}</div>
+    </div></div>`;
   }
 
-  if (q.layout === 'singleDec') {
-    return `<div class="input-group-label">${q.slotLabel || 'پاسخ را بنویس'}</div>
-      <div class="eq-row">${slotHtml(q, q.slots[0], it)}</div>`;
-  }
+  if (q.layout === 'singleDec') return `<div class="eq-row">${slotHtml(q, q.slots[0], it)}</div>`;
 
   if (q.layout === 'fracAndDec') {
     const [num, den, dec] = q.slots;
-    return `<div class="dual-ans">
-      <div class="dual-item">
-        <span class="input-group-label" style="margin:0">کسر</span>
-        <div class="frac-input">${slotHtml(q, num, it)}<div class="frac-bar"></div>${slotHtml(q, den, it)}</div>
-      </div>
-      <div class="dual-item">
-        <span class="input-group-label" style="margin:0">عدد اعشاری</span>
-        ${slotHtml(q, dec, it)}
-      </div>
+    return `<div class="eq-row">
+      <div class="frac-box">${slotHtml(q, num, it)}<div class="frac-bar"></div>${slotHtml(q, den, it)}</div>
+      <span class="eq-op">=</span>
+      ${slotHtml(q, dec, it)}
     </div>`;
   }
 
   if (q.layout === 'expandQ6') {
     const [a, b, c] = q.slots;
-    return `<div class="eq-row">
-      <span>${fa(2)}</span><span class="eq-op">+</span>
-      ${slotHtml(q, a, it)}<span class="eq-op">+</span>
-      ${slotHtml(q, b, it)}<span class="eq-op">=</span>
-      ${slotHtml(q, c, it)}
-    </div>`;
+    return `<div class="eq-row"><span>${fa(2)}</span><span class="eq-op">+</span>${slotHtml(q, a, it)}<span class="eq-op">+</span>${slotHtml(q, b, it)}</div>
+      <div class="eq-row"><span class="eq-op">=</span>${slotHtml(q, c, it)}</div>`;
   }
 
   if (q.layout === 'cubeQ7') {
-    return `<div class="eq-row" style="font-size:18px;gap:6px">
-      <span>${fa(1)}</span><span class="eq-op">+</span>${fr(3, 10)}<span class="eq-op">+</span>${fr(0, 100)}<span class="eq-op">+</span>${fr(6, 1000)}<span class="eq-op">=</span>
-    </div>
-    <div class="eq-row">${slotHtml(q, q.slots[0], it)}</div>`;
+    return `<div class="eq-row" style="font-size:19px;gap:6px"><span>${fa(1)}</span><span class="eq-op">+</span>${fr(3, 10)}<span class="eq-op">+</span>${fr(0, 100)}<span class="eq-op">+</span>${fr(6, 1000)}</div>
+      <div class="eq-row"><span class="eq-op">=</span>${slotHtml(q, q.slots[0], it)}</div>`;
   }
 
   if (q.layout === 'eqQ8') {
     const [n, d, e] = q.slots;
-    return `<div class="eq-row">
-      ${fr(70, 100, true)}<span class="eq-op">=</span>
-      <div class="frac-input">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div>
-    </div>
-    <div class="eq-row">
-      <span class="eq-arrow">${ICONS.arrowEq}</span>
-      <span>${dispDec('0/70')}</span><span class="eq-op">=</span>
-      ${slotHtml(q, e, it)}
-    </div>`;
+    return `<div class="eq-row">${fr(70, 100, true)}<span class="eq-op">=</span><div class="frac-box">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div></div>
+      <div class="eq-row"><span class="eq-arrow">${IC.arrowEq}</span><span>${dispDec('0/70')}</span><span class="eq-op">=</span>${slotHtml(q, e, it)}</div>`;
   }
 
   if (q.layout === 'eqQ9') {
     const [n, d, e] = q.slots;
-    return `<div class="eq-row">
-      <span>${fa(3)}</span>${fr(40, 1000, true)}<span class="eq-op">=</span>
-      <span>${fa(3)}</span><div class="frac-input">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div>
-    </div>
-    <div class="eq-row">
-      <span class="eq-arrow">${ICONS.arrowEq}</span>
-      <span>${dispDec('3/040')}</span><span class="eq-op">=</span>
-      ${slotHtml(q, e, it)}
-    </div>`;
+    return `<div class="eq-row"><span>${fa(3)}</span>${fr(40, 1000, true)}<span class="eq-op">=</span><span>${fa(3)}</span><div class="frac-box">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div></div>
+      <div class="eq-row"><span class="eq-arrow">${IC.arrowEq}</span><span>${dispDec('3/040')}</span><span class="eq-op">=</span>${slotHtml(q, e, it)}</div>`;
   }
 
   if (q.layout === 'singleFrac') {
     const [n, d] = q.slots;
-    return `<div class="eq-row">
-      <span>${dispDec('0/75')}</span><span class="eq-op">=</span>
-      <div class="frac-input">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div>
-    </div>`;
+    return `<div class="eq-row"><span>${dispDec('0/75')}</span><span class="eq-op">=</span><div class="frac-box">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div></div>`;
   }
 
   if (q.layout === 'mixed') {
     const [w, n, d] = q.slots;
-    return `<div class="eq-row">
-      <span>${dispDec('12/4')}</span><span class="eq-op">=</span>
-      ${slotHtml(q, w, it)}
-      <div class="frac-input">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div>
-    </div>`;
+    return `<div class="eq-row"><span>${dispDec('12/4')}</span><span class="eq-op">=</span>${slotHtml(q, w, it)}<div class="frac-box">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div></div>`;
   }
 
   if (q.layout === 'mulQ14') {
     const [n, d, e] = q.slots;
-    return `<div class="mul-eq">
-      <div class="mul-pair">
-        <span class="mul-badge-top">×${fa(5)}</span>
-        <span class="mul-badge-bot">×${fa(5)}</span>
-        ${fr(7, 20, true)}
-        <span class="eq-op">=</span>
-        <div class="frac-input">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div>
+    return `<div class="eq-row" style="flex-wrap:wrap">
+      <div class="mul-wrap">
+        <span class="mul-tag top">×${fa(5)}</span>
+        <span class="mul-tag bot">×${fa(5)}</span>
+        ${fr(7, 20, true)}<span class="eq-op">=</span>
+        <div class="frac-box">${slotHtml(q, n, it)}<div class="frac-bar"></div>${slotHtml(q, d, it)}</div>
       </div>
-      <span class="eq-op">=</span>
-      ${slotHtml(q, e, it)}
+      <span class="eq-op">=</span>${slotHtml(q, e, it)}
     </div>`;
   }
   return '';
 }
 
-/* ===== رندر صفحه‌کلید فارسی ===== */
-function renderKeypad() {
-  const q = QUESTIONS[state.idx];
-  const it = state.items[state.idx];
-  const kp = $('keypad');
-  const scroll = $('main-scroll');
+function renderKeypad(q, it) {
   const locked = it.status === 'solved' || it.status === 'revealed';
-  const show = currentView === 'practice' && q.type === 'slots' && !locked && !keypadHidden;
+  const showKp = view === 'practice' && q.type === 'slots' && !locked && !drawer;
+  const showDock = view === 'practice' && q.type !== 'slots' && !locked && !drawer;
 
-  kp.classList.toggle('hidden', !show);
-  scroll.classList.toggle('with-pad', show);
-  if (!show) return;
+  $('keypad').classList.toggle('hidden', !showKp);
+  $('bottom-dock').classList.toggle('hidden', !showDock);
+
+  const canvas = $('canvas');
+  canvas.classList.toggle('pad-keypad', showKp);
+  canvas.classList.toggle('pad-btn', showDock);
+  canvas.classList.toggle('pad-drawer', !!drawer);
+
+  const val = ensureVal(q, it);
+  const canCheck = hasInput(q, val);
+
+  if (showDock) $('btn-check-dock').disabled = !canCheck;
+  if (!showKp) return;
 
   const slot = q.slots.find(s => s.id === activeSlotId) || q.slots[0];
   activeSlotId = slot.id;
-  const curVal = ensureVal(q, it)[slot.id] || '';
+  const curVal = val[slot.id] || '';
+  const hasAnyDec = q.slots.some(s => s.dec);
+  const isMulti = q.slots.length > 1;
   const decDisabled = !slot.dec || curVal.includes('/');
-  const hasMulti = q.slots.length > 1;
 
-  $('kp-label').textContent = `خانهٔ فعال: ${slot.label}`;
+  const row3 = !isMulti
+    ? [
+        { t: '/', k: '/', cls: 'dec', dis: decDisabled, aria: 'ممیز' },
+        { t: IC.del, k: 'DEL', cls: 'del', aria: 'حذف' },
+        { t: 'بررسی', k: 'CHECK', cls: 'check', span: 3, dis: !canCheck }
+      ]
+    : hasAnyDec
+      ? [
+          { t: '/', k: '/', cls: 'dec', dis: decDisabled, aria: 'ممیز' },
+          { t: 'بعدی', k: 'NEXT', cls: 'next' },
+          { t: IC.del, k: 'DEL', cls: 'del', aria: 'حذف' },
+          { t: 'بررسی', k: 'CHECK', cls: 'check', span: 2, dis: !canCheck }
+        ]
+      : [
+          { t: 'بعدی', k: 'NEXT', cls: 'next' },
+          { t: IC.del, k: 'DEL', cls: 'del', aria: 'حذف' },
+          { t: 'بررسی', k: 'CHECK', cls: 'check', span: 3, dis: !canCheck }
+        ];
 
-  const keys = [
-    { t: '1', k: '1' }, { t: '2', k: '2' }, { t: '3', k: '3' }, { t: ICONS.back, k: 'DEL', cls: 'kp-del', aria: 'پاک کردن رقم آخر' },
-    { t: '4', k: '4' }, { t: '5', k: '5' }, { t: '6', k: '6' }, { t: '/', k: '/', cls: 'kp-dec', dis: decDisabled, aria: 'ممیز اعشار' },
-    { t: '7', k: '7' }, { t: '8', k: '8' }, { t: '9', k: '9' }, hasMulti ? { t: 'خانه بعد', k: 'NEXT', cls: 'kp-next' } : { t: 'بررسی', k: 'CHECK', cls: 'kp-check' },
-    { t: '0', k: '0', span: hasMulti ? 2 : 3 },
-    hasMulti ? { t: 'بررسی', k: 'CHECK', cls: 'kp-check', span: 2 } : { t: 'پاک', k: 'CLR', cls: 'kp-del', aria: 'پاک کردن این خانه', span: 1 }
+  const allKeys = [
+    ...'12345'.split('').map(d => ({ t: fa(d), k: d })),
+    ...'67890'.split('').map(d => ({ t: fa(d), k: d })),
+    ...row3
   ];
 
-  $('kp-grid').innerHTML = keys.map(k => {
-    const label = /^\d$/.test(k.t) ? fa(k.t) : k.t;
-    const style = k.span ? ` style="grid-column:span ${k.span}"` : '';
-    return `<button type="button" class="kp-key ${k.cls || ''}" data-key="${k.k}"${style}${k.dis ? ' disabled' : ''}${k.aria ? ` aria-label="${k.aria}"` : ''}>${label}</button>`;
-  }).join('');
+  $('kp-grid').innerHTML = allKeys.map(k =>
+    `<button type="button" class="kp ${k.cls || ''}" data-key="${k.k}"${k.span ? ` style="grid-column:span ${k.span}"` : ''}${k.dis ? ' disabled' : ''}${k.aria ? ` aria-label="${k.aria}"` : ''}>${k.t}</button>`
+  ).join('');
 }
 
-/* ===== رندر سؤال فعلی ===== */
+function renderDrawer(q, it) {
+  const dr = $('drawer');
+  if (!drawer) {
+    dr.className = 'drawer';
+    return;
+  }
+  const isLast = state.idx === QUESTIONS.length - 1;
+  const locked = it.status === 'solved' || it.status === 'revealed';
+  dr.className = `drawer open ${drawer.kind}`;
+
+  const ic = drawer.kind === 'ok' ? IC.check : (drawer.kind === 'rev' ? IC.info : IC.x);
+  $('drawer-ic').innerHTML = ic;
+  $('drawer-title').textContent = drawer.title;
+  $('drawer-msg').innerHTML = drawer.msg;
+
+  const canReveal = !locked && it.attempts >= 2;
+  $('btn-reveal').classList.toggle('hidden', !canReveal);
+
+  const cta = $('drawer-cta');
+  cta.className = 'btn3d';
+  if (locked) {
+    cta.textContent = isLast ? 'دیدن نتیجه' : 'ادامه';
+    if (drawer.kind === 'rev') cta.classList.add('blue');
+  } else {
+    cta.textContent = 'دوباره امتحان کن';
+    cta.classList.add(drawer.kind === 'bad' ? 'red' : 'amber');
+  }
+}
+
 function renderPractice() {
-  currentView = 'practice';
+  view = 'practice';
   $('view-login').classList.add('hidden');
   $('view-summary').classList.add('hidden');
   $('view-practice').classList.remove('hidden');
 
   const q = QUESTIONS[state.idx];
   const it = state.items[state.idx];
-  const stObj = STATIONS.find(s => s.id === q.station);
+  const locked = it.status === 'solved' || it.status === 'revealed';
   const doneCount = state.items.filter(x => x.status === 'solved' || x.status === 'revealed').length;
 
-  $('top-station').textContent = stObj.title;
-  $('top-counter').textContent = `سؤال ${fa(state.idx + 1)} از ${fa(QUESTIONS.length)}`;
   $('prog-fill').style.width = `${Math.round((doneCount / QUESTIONS.length) * 100)}%`;
-  $('student-label').textContent = `دانش‌آموز: ${state.name}`;
+  $('prog-bar').setAttribute('aria-valuenow', String(doneCount));
   updateSyncUI();
+
+  const soundBtn = $('btn-sound');
+  soundBtn.classList.toggle('muted', Sound.isMuted());
+  $('sound-ic').innerHTML = Sound.isMuted() ? IC.volOff : IC.volOn;
+
+  const hintBtn = $('btn-hint');
+  hintBtn.disabled = locked || it.hints >= q.hints.length;
+  hintBtn.classList.toggle('hint-on', !locked && it.hints > 0);
+  hintBtn.classList.toggle('hint-pulse', !locked && it.status === 'retry' && it.hints === 0);
 
   if (q.type === 'slots') {
     if (!activeSlotId || !q.slots.some(s => s.id === activeSlotId)) activeSlotId = q.slots[0].id;
@@ -1250,135 +1416,88 @@ function renderPractice() {
     activeSlotId = null;
   }
 
-  const locked = it.status === 'solved' || it.status === 'revealed';
-  const hintsHtml = q.hints.slice(0, it.hints).map((h, i) => `
-    <div class="hint-box">${ICONS.bulb}<div><strong>راهنمایی ${fa(i + 1)}</strong>${h}</div></div>
-  `).join('');
+  $('q-title').innerHTML = `${q.challenge ? IC.star : ''}${q.prompt}`;
 
-  let fbHtml = '';
-  if (lastFeedback) {
-    const ic = lastFeedback.kind === 'ok' ? ICONS.check : (lastFeedback.kind === 'rev' ? ICONS.info : ICONS.alert);
-    fbHtml = `<div class="fb-box ${lastFeedback.kind}" role="status" aria-live="polite">${ic}<div><span class="fb-title">${lastFeedback.title}</span>${lastFeedback.msg}</div></div>`;
-  } else if (it.status === 'solved') {
-    fbHtml = `<div class="fb-box ok">${ICONS.check}<div><span class="fb-title">حل‌شده ✓</span>پاسخ درست: ${q.solutionText}</div></div>`;
-  } else if (it.status === 'revealed') {
-    fbHtml = `<div class="fb-box rev">${ICONS.info}<div><span class="fb-title">راه‌حل کامل</span>${q.solutionText}</div></div>`;
+  const vs = $('visual-stage');
+  if (q.visual) {
+    vs.classList.remove('hidden');
+    vs.innerHTML = q.visual();
+  } else {
+    vs.classList.add('hidden');
+    vs.innerHTML = '';
   }
 
-  const isLast = state.idx === QUESTIONS.length - 1;
-  const canHint = !locked && it.hints < q.hints.length;
-  const canReveal = !locked && it.attempts >= 2;
-  const primaryLabel = locked ? (isLast ? 'پایان تمرین و دیدن گزارش' : 'سؤال بعدی') : 'بررسی پاسخ';
+  $('canvas').classList.toggle('top-align', !!q.visual || q.type === 'grid10');
+  $('answer-stage').innerHTML = renderStage(q, it);
 
-  $('q-card').innerHTML = `
-    <div class="q-head">
-      <span class="q-chip${q.challenge ? ' chal' : ''}">${q.challenge ? ICONS.star + '<span>سؤال چالشی</span>' : `<span>سؤال ${fa(q.id)}</span>`}</span>
-      <span class="page-ref">${q.ref}</span>
-    </div>
-    <p class="q-prompt">${q.prompt}</p>
-    ${q.visual ? `<div class="visual-box">${q.visual()}</div>` : ''}
-    <div id="input-stage">${renderInputArea(q, it)}</div>
-    ${hintsHtml}
-    ${fbHtml}
-    <div class="action-stack">
-      <button type="button" class="btn ${locked && isLast ? 'btn-ok' : 'btn-primary'}" id="btn-primary">
-        <span>${primaryLabel}</span>
-        ${locked ? ICONS.arrowL : ICONS.check}
-      </button>
-      ${!locked ? `<div class="action-row">
-        <button type="button" class="btn btn-amber" id="btn-hint" ${canHint ? '' : 'disabled'}>
-          ${ICONS.bulb}<span>${it.hints === 0 ? 'راهنمایی' : (it.hints === 1 ? 'راهنمایی دوم' : 'راهنمایی‌ها باز شد')}</span>
-        </button>
-        ${canReveal ? `<button type="button" class="btn btn-secondary" id="btn-reveal">نمایش راه‌حل</button>` : (q.type === 'slots' && keypadHidden ? `<button type="button" class="btn btn-ghost" id="btn-show-kp">صفحه‌کلید</button>` : '')}
-      </div>` : ''}
-    </div>
-    <div class="nav-row">
-      <button type="button" class="nav-link-btn" id="btn-prev" ${state.idx === 0 ? 'disabled' : ''}>${ICONS.arrowR}<span>قبلی</span></button>
-      <button type="button" class="nav-link-btn" id="btn-finish-inline" style="color:var(--ok)">پایان و گزارش</button>
-      <button type="button" class="nav-link-btn" id="btn-next" ${isLast ? 'disabled' : ''}><span>بعدی</span>${ICONS.arrowL}</button>
-    </div>
-  `;
+  const ha = $('hints-area');
+  if (it.hints > 0) {
+    ha.classList.remove('hidden');
+    ha.innerHTML = q.hints.slice(0, it.hints).map(h => `<div class="hint-chip">${IC.bulb}<span>${h}</span></div>`).join('');
+  } else {
+    ha.classList.add('hidden');
+    ha.innerHTML = '';
+  }
 
-  $('btn-primary').onclick = locked ? () => (isLast ? requestFinish() : goToQuestion(state.idx + 1)) : checkCurrent;
-  const bh = $('btn-hint'); if (bh) bh.onclick = showNextHint;
-  const br = $('btn-reveal'); if (br) br.onclick = revealSolution;
-  const bsk = $('btn-show-kp'); if (bsk) bsk.onclick = () => { keypadHidden = false; renderKeypad(); };
-  $('btn-prev').onclick = () => goToQuestion(state.idx - 1);
-  $('btn-next').onclick = () => goToQuestion(state.idx + 1);
-  $('btn-finish-inline').onclick = requestFinish;
-
-  renderKeypad();
+  renderKeypad(q, it);
+  renderDrawer(q, it);
 }
 
 function goToQuestion(i) {
   if (i < 0 || i >= QUESTIONS.length) return;
   state.idx = i;
   activeSlotId = null;
-  keypadHidden = false;
-  lastFeedback = null;
+  const it = state.items[i];
+  const q = QUESTIONS[i];
+  if (it.status === 'solved') drawer = { kind: 'ok', title: 'حل‌شده ✓', msg: q.solutionText };
+  else if (it.status === 'revealed') drawer = { kind: 'rev', title: 'راه‌حل', msg: q.solutionText };
+  else drawer = null;
   persist();
   renderPractice();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
-/* ===== تعامل با دکمه‌ها، صفحه‌کلید و شبکه ===== */
+/* ===== Actions ===== */
 function handleSlotInput(key) {
   const q = QUESTIONS[state.idx];
   const it = state.items[state.idx];
-  if (q.type !== 'slots' || it.status === 'solved' || it.status === 'revealed') return;
+  if (q.type !== 'slots' || it.status === 'solved' || it.status === 'revealed' || drawer) return;
   const slot = q.slots.find(s => s.id === activeSlotId) || q.slots[0];
-  const valObj = ensureVal(q, it);
-  let cur = valObj[slot.id] || '';
+  const val = ensureVal(q, it);
+  const cur = val[slot.id] || '';
 
   if (key === 'CHECK') { checkCurrent(); return; }
   if (key === 'NEXT') {
+    Sound.tap(); Haptics.tap();
     const pos = q.slots.findIndex(s => s.id === slot.id);
     activeSlotId = q.slots[(pos + 1) % q.slots.length].id;
     renderPractice();
     return;
   }
-  if (key === 'CLR') {
-    valObj[slot.id] = '';
-    lastFeedback = null;
-    persist();
-    renderPractice();
-    return;
-  }
   if (key === 'DEL') {
-    valObj[slot.id] = cur.slice(0, -1);
-    lastFeedback = null;
+    Sound.del(); Haptics.tap();
+    val[slot.id] = cur.slice(0, -1);
     persist();
     renderPractice();
     return;
   }
   if (key === '/') {
-    if (!slot.dec || cur.includes('/')) return;
-    if (cur.length >= slot.max) return;
-    valObj[slot.id] = cur === '' ? '0/' : cur + '/';
-    lastFeedback = null;
+    if (!slot.dec || cur.includes('/') || cur.length >= slot.max) return;
+    Sound.tap(); Haptics.tap();
+    val[slot.id] = cur === '' ? '0/' : cur + '/';
     persist();
     renderPractice();
     return;
   }
   if (/^\d$/.test(key)) {
     if (cur.length >= slot.max) return;
-    valObj[slot.id] = cur + key;
-    lastFeedback = null;
-    if (slot.autoNext && valObj[slot.id].length >= slot.max) {
+    Sound.tap(); Haptics.tap();
+    val[slot.id] = cur + key;
+    if (slot.autoNext && val[slot.id].length >= slot.max) {
       const pos = q.slots.findIndex(s => s.id === slot.id);
       if (pos < q.slots.length - 1) activeSlotId = q.slots[pos + 1].id;
     }
     persist();
-    renderPractice();
-  }
-}
-
-function showNextHint() {
-  const q = QUESTIONS[state.idx];
-  const it = state.items[state.idx];
-  if (it.hints < q.hints.length) {
-    it.hints++;
-    queueSync();
     renderPractice();
   }
 }
@@ -1390,19 +1509,27 @@ function checkCurrent() {
   const val = ensureVal(q, it);
   const res = q.check(val);
   if (res.incomplete) {
-    lastFeedback = { kind: 'retry', title: 'هنوز کامل نشده', msg: res.msg };
+    Sound.wrong();
+    Haptics.wrong($('answer-stage'));
+    drawer = { kind: 'warn', title: 'کامل نیست', msg: res.msg };
     renderPractice();
     return;
   }
   it.attempts++;
   if (res.ok) {
+    streak++;
     it.status = 'solved';
     it.firstTry = it.attempts === 1;
-    lastFeedback = { kind: 'ok', title: it.firstTry ? 'آفرین! درست در تلاش اول' : 'آفرین! اصلاح کردی و درست شد', msg: res.msg };
-    if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
+    Sound.correct(streak);
+    Haptics.correct($('answer-stage'));
+    const praise = it.firstTry ? (streak >= 3 ? 'عالی پشت سر هم!' : 'آفرین!') : 'درست شد!';
+    drawer = { kind: 'ok', title: praise, msg: res.msg };
   } else {
+    streak = 0;
     it.status = 'retry';
-    lastFeedback = { kind: 'retry', title: 'تقریباً نزدیک شدی — دوباره تلاش کن', msg: res.msg };
+    Sound.wrong();
+    Haptics.wrong($('answer-stage'));
+    drawer = { kind: it.attempts >= 2 ? 'bad' : 'warn', title: 'دوباره تلاش کن', msg: res.msg };
   }
   queueSync();
   renderPractice();
@@ -1413,7 +1540,9 @@ function revealSolution() {
   const it = state.items[state.idx];
   it.status = 'revealed';
   it.val = JSON.parse(JSON.stringify(q.solutionVal));
-  lastFeedback = { kind: 'rev', title: 'راه‌حل کامل', msg: q.solutionText };
+  streak = 0;
+  Sound.hint();
+  drawer = { kind: 'rev', title: 'راه‌حل', msg: q.solutionText };
   queueSync();
   renderPractice();
 }
@@ -1421,49 +1550,52 @@ function revealSolution() {
 function handleGridOp(op) {
   const q = QUESTIONS[state.idx];
   const it = state.items[state.idx];
-  if (q.type !== 'grid10' || it.status === 'solved' || it.status === 'revealed') return;
+  if (q.type !== 'grid10' || it.status === 'solved' || it.status === 'revealed' || drawer) return;
   let cells = ensureVal(q, it);
   const set = new Set(cells);
   if (op === 'clear') {
     cells = [];
+    Sound.del();
   } else if (op === 'sub1') {
     cells = cells.slice(0, -1);
-  } else if (op === 'add1' || op === 'add10') {
+    Sound.del();
+  } else {
     let need = op === 'add10' ? 10 : 1;
     for (let i = 0; i < 100 && need > 0; i++) {
       if (!set.has(i)) { cells.push(i); set.add(i); need--; }
     }
+    Sound.paint(cells.length);
   }
+  Haptics.tap();
   it.val = cells;
-  lastFeedback = null;
   persist();
   renderPractice();
 }
 
-/* ===== فهرست سؤال‌ها ===== */
+/* ===== Map Sheet & Summary ===== */
 function openMap() {
-  const grid = $('map-grid');
-  grid.innerHTML = QUESTIONS.map((q, i) => {
+  Sound.tap(); Haptics.tap();
+  $('sheet-name').textContent = state.name;
+  updateSyncUI();
+  $('map-grid').innerHTML = QUESTIONS.map((q, i) => {
     const it = state.items[i];
-    const cls = ['m-tile'];
-    let tag = '';
+    const cls = ['tile'];
     if (i === state.idx) cls.push('cur');
-    if (it.status === 'solved') { cls.push(it.firstTry ? 'solved-1' : 'solved-2'); tag = it.firstTry ? 'تلاش ۱' : 'درست'; }
-    else if (it.status === 'revealed') { cls.push('revealed'); tag = 'راه‌حل'; }
-    else if (it.status === 'retry') { cls.push('retry'); tag = 'اصلاح'; }
-    return `<button type="button" class="${cls.join(' ')}" data-jump="${i}" aria-label="سؤال ${fa(i + 1)}"><span>${fa(i + 1)}</span>${tag ? `<small>${tag}</small>` : ''}</button>`;
+    if (it.status === 'solved') cls.push(it.firstTry ? 'ok1' : 'ok2');
+    else if (it.status === 'revealed') cls.push('rev');
+    else if (it.status === 'retry') cls.push('retry');
+    return `<button type="button" class="${cls.join(' ')}" data-jump="${i}" aria-label="سؤال ${fa(i + 1)}">${fa(i + 1)}</button>`;
   }).join('');
   $('map-modal').classList.remove('hidden');
 }
 
-function closeMap() { $('map-modal').classList.add('hidden'); }
+const closeMap = () => $('map-modal').classList.add('hidden');
 
-/* ===== پایان تمرین و صفحه گزارش ===== */
 function requestFinish() {
   closeMap();
   const pending = state.items.filter(x => x.status !== 'solved' && x.status !== 'revealed').length;
   if (pending > 0 && !state.done) {
-    if (!confirm(`هنوز ${fa(pending)} سؤال کامل نشده است. مطمئنی می‌خواهی تمرین را تمام کنی و گزارش را ببینی؟`)) return;
+    if (!confirm(`${fa(pending)} سؤال باقی مانده. تمرین تمام شود؟`)) return;
   }
   finishPractice();
 }
@@ -1471,201 +1603,251 @@ function requestFinish() {
 async function finishPractice() {
   clearTimeout(syncTimer);
   state.done = true;
+  drawer = null;
   persist();
+  Sound.complete();
+  Haptics.complete();
   renderSummary(false);
   const ok = await sendToSheet('done');
   renderSummary(true, ok);
 }
 
 function renderSummary(sentTried, sentOk) {
-  currentView = 'summary';
+  view = 'summary';
   $('view-login').classList.add('hidden');
   $('view-practice').classList.add('hidden');
-  $('keypad').classList.add('hidden');
   const box = $('view-summary');
   box.classList.remove('hidden');
 
   const st = stats();
-  const stRows = STATIONS.map(s => {
-    const idxs = QUESTIONS.map((q, i) => q.station === s.id ? i : -1).filter(i => i >= 0);
-    const solved = idxs.filter(i => state.items[i].status === 'solved').length;
-    return `<div class="st-row"><span class="st-name">${s.title}</span><span class="st-score">${fa(solved)} از ${fa(idxs.length)}</span></div>`;
-  }).join('');
-
-  const reviewItems = QUESTIONS.map((q, i) => {
+  const review = QUESTIONS.map((q, i) => {
     const it = state.items[i];
     if (it.status === 'solved' && it.firstTry && it.hints === 0) return '';
-    const note = it.status === 'solved' ? (it.hints ? `با ${fa(it.hints)} راهنمایی` : `در تلاش ${fa(it.attempts)}`) : (it.status === 'revealed' ? 'دیدن راه‌حل' : 'بی‌پاسخ');
-    return `<div class="rev-item"><span>سؤال ${fa(i + 1)} · ${note}</span><button type="button" data-review="${i}">مشاهده</button></div>`;
+    return `<button type="button" class="rev-chip" data-review="${i}">${fa(i + 1)}</button>`;
   }).filter(Boolean).join('');
 
-  let syncBanner = '';
-  if (!CONFIG.URL) {
-    syncBanner = `<div class="sum-sync">پیشرفت روی این دستگاه ذخیره شد.</div>`;
-  } else if (!sentTried) {
-    syncBanner = `<div class="sum-sync">در حال ارسال گزارش برای معلم…</div>`;
-  } else if (sentOk) {
-    syncBanner = `<div class="sum-sync">گزارش تمرین برای معلم ثبت شد ✓</div>`;
-  } else {
-    syncBanner = `<div class="sum-sync err">گزارش ثبت نشد! اینترنت را بررسی کن و دوباره تلاش کن.</div>`;
-  }
+  const syncTxt = !CONFIG.URL ? 'روی این دستگاه ذخیره شد'
+    : !sentTried ? 'در حال ثبت گزارش…'
+    : sentOk ? 'برای معلم ثبت شد ✓'
+    : 'ثبت نشد — اینترنت را بررسی کن';
 
   box.innerHTML = `
-    <div class="sum-card">
-      <div class="sum-hero">
-        <div class="sum-icon">${ICONS.check}</div>
-        <h1>خسته نباشی ${state.name}!</h1>
-        <p>گزارش تمرین اعداد اعشاری — پایه ششم</p>
-      </div>
-      <div class="stat-grid">
-        <div class="stat-box"><div class="stat-val">${fa(st.solved)}/${fa(QUESTIONS.length)}</div><div class="stat-lbl">درست (کل)</div></div>
-        <div class="stat-box"><div class="stat-val">${fa(st.firstTry)}</div><div class="stat-lbl">درست تلاش اول</div></div>
-        <div class="stat-box"><div class="stat-val">${fa(st.hints)}</div><div class="stat-lbl">راهنمایی</div></div>
-      </div>
-      ${syncBanner}
-      <div style="font-size:14px;font-weight:800;margin-bottom:8px">عملکرد به تفکیک ایستگاه</div>
-      <div class="st-list">${stRows}</div>
-      ${reviewItems ? `<div style="font-size:14px;font-weight:800;margin-bottom:8px">سؤال‌هایی که بهتر است مرور کنی</div><div class="review-list">${reviewItems}</div>` : `<div class="fb-box ok" style="margin-bottom:16px">${ICONS.check}<div><span class="fb-title">فوق‌العاده بود!</span>همهٔ سؤال‌ها را در تلاش اول و بدون راهنمایی حل کردی.</div></div>`}
-      <div class="action-stack">
-        ${CONFIG.URL && sentTried && !sentOk ? `<button type="button" class="btn btn-primary" id="btn-resend">ارسال دوبارهٔ گزارش</button>` : ''}
-        <button type="button" class="btn btn-secondary" id="btn-back-practice">مرور سؤال‌ها</button>
-        <button type="button" class="btn btn-ghost" id="btn-new-student">شروع با نام دانش‌آموز جدید</button>
-      </div>
+    <div class="sum-badge">${IC.trophy}</div>
+    <h1>خسته نباشی ${state.name}!</h1>
+    <div class="sum-sync${CONFIG.URL && sentTried && !sentOk ? ' err' : ''}">${syncTxt}</div>
+    <div class="sum-stats">
+      <div class="s-box"><div class="s-val green">${fa(st.solved)}/${fa(QUESTIONS.length)}</div><div class="s-lbl">درست</div></div>
+      <div class="s-box"><div class="s-val">${fa(st.firstTry)}</div><div class="s-lbl">تلاش اول</div></div>
+      <div class="s-box"><div class="s-val">${fa(st.hints)}</div><div class="s-lbl">راهنمایی</div></div>
+    </div>
+    ${review ? `<div class="rev-list"><div class="rev-title">برای مرور</div><div class="rev-chips">${review}</div></div>` : ''}
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${CONFIG.URL && sentTried && !sentOk ? `<button type="button" class="btn3d" id="btn-resend">ارسال دوباره</button>` : ''}
+      <button type="button" class="btn3d blue" id="btn-review-all">مرور تمرین</button>
+      <button type="button" class="sheet-link" id="btn-new-student">دانش‌آموز جدید</button>
     </div>
   `;
 
   const rs = $('btn-resend'); if (rs) rs.onclick = finishPractice;
-  $('btn-back-practice').onclick = () => goToQuestion(0);
-  $('btn-new-student').onclick = confirmSwitchStudent;
-  box.querySelectorAll('[data-review]').forEach(b => {
-    b.onclick = () => goToQuestion(+b.dataset.review);
-  });
+  $('btn-review-all').onclick = () => goToQuestion(0);
+  $('btn-new-student').onclick = confirmSwitch;
+  box.querySelectorAll('[data-review]').forEach(b => { b.onclick = () => goToQuestion(+b.dataset.review); });
 }
 
-function confirmSwitchStudent() {
-  if (confirm('اطلاعات این دانش‌آموز از روی این دستگاه پاک شود و با نام جدید شروع کنی؟')) {
+function confirmSwitch() {
+  if (confirm('اطلاعات این دانش‌آموز پاک شود؟')) {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     location.href = location.pathname;
   }
 }
 
-/* ===== رویدادهای سراسری ===== */
+/* ===== Event Listeners ===== */
+document.addEventListener('pointerdown', Sound.unlock, { passive: true });
+document.addEventListener('keydown', Sound.unlock, { passive: true });
+
 $('btn-start').onclick = () => {
   const nm = $('nm').value.trim();
-  if (nm.length < 3) {
-    $('login-err').textContent = 'لطفاً نام و نام خانوادگی‌ات را کامل بنویس.';
+  if (nm.length < 2) {
+    Sound.wrong(); Haptics.wrong($('nm'));
+    $('login-err').textContent = 'نامت را بنویس';
     $('nm').focus();
     return;
   }
+  Sound.tap(); Haptics.tap();
   state = {
     id: 'a6-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
     name: nm, done: false, idx: 0, items: freshItems()
   };
+  streak = 0;
+  drawer = null;
   persist();
   renderPractice();
   sendToSheet('progress');
 };
-
 $('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-start').click(); });
-$('btn-switch').onclick = confirmSwitchStudent;
+
 $('btn-map').onclick = openMap;
 $('btn-close-map').onclick = closeMap;
 $('btn-finish-map').onclick = requestFinish;
+$('btn-switch-map').onclick = confirmSwitch;
 $('map-modal').addEventListener('click', e => { if (e.target.id === 'map-modal') closeMap(); });
 $('map-grid').addEventListener('click', e => {
   const btn = e.target.closest('[data-jump]');
   if (!btn) return;
+  Sound.tap(); Haptics.tap();
   closeMap();
   goToQuestion(+btn.dataset.jump);
 });
 
-$('kp-hide').onclick = () => { keypadHidden = true; renderKeypad(); };
+$('btn-sound').onclick = () => { Sound.toggle(); Haptics.tap(); renderPractice(); };
+$('btn-hint').onclick = () => {
+  const q = QUESTIONS[state.idx], it = state.items[state.idx];
+  if (it.status === 'solved' || it.status === 'revealed' || it.hints >= q.hints.length) return;
+  it.hints++;
+  Sound.hint(); Haptics.tap();
+  queueSync();
+  renderPractice();
+};
+
+$('btn-check-dock').onclick = checkCurrent;
+$('btn-reveal').onclick = revealSolution;
+$('drawer-cta').onclick = () => {
+  const it = state.items[state.idx];
+  if (it.status === 'solved' || it.status === 'revealed') {
+    Sound.tap(); Haptics.tap();
+    if (state.idx === QUESTIONS.length - 1) requestFinish();
+    else goToQuestion(state.idx + 1);
+  } else {
+    Sound.tap(); Haptics.tap();
+    drawer = null;
+    renderPractice();
+  }
+};
+
 $('kp-grid').addEventListener('click', e => {
   const btn = e.target.closest('[data-key]');
   if (!btn || btn.disabled) return;
   handleSlotInput(btn.dataset.key);
 });
 
-$('q-card').addEventListener('click', e => {
+// Slot & MCQ clicks + Q5 tap/drag painting
+let dragPaint = null; // null | 'add' | 'remove'
+function applyPaintCell(cellEl) {
   const q = QUESTIONS[state.idx];
   const it = state.items[state.idx];
-  const locked = it.status === 'solved' || it.status === 'revealed';
+  if (q.type !== 'grid10' || it.status === 'solved' || it.status === 'revealed' || drawer) return;
+  const idx = +cellEl.dataset.cell;
+  const cells = ensureVal(q, it);
+  const pos = cells.indexOf(idx);
+  if (dragPaint === 'add' && pos < 0) {
+    cells.push(idx);
+    cellEl.setAttribute('fill', '#1CB0F6');
+    Sound.paint(cells.length);
+    Haptics.tap();
+    persist();
+    $('btn-check-dock').disabled = false;
+  } else if (dragPaint === 'remove' && pos >= 0) {
+    cells.splice(pos, 1);
+    cellEl.setAttribute('fill', '#FFFFFF');
+    Sound.del();
+    persist();
+    $('btn-check-dock').disabled = cells.length === 0;
+  }
+}
 
-  const slotEl = e.target.closest('[data-slot]');
-  if (slotEl && !locked) {
-    activeSlotId = slotEl.dataset.slot;
-    keypadHidden = false;
+$('answer-stage').addEventListener('pointerdown', e => {
+  const q = QUESTIONS[state.idx];
+  const it = state.items[state.idx];
+  if (q.type !== 'grid10' || it.status === 'solved' || it.status === 'revealed' || drawer) return;
+  const cell = e.target.closest('[data-cell]');
+  if (!cell) return;
+  e.preventDefault();
+  const idx = +cell.dataset.cell;
+  dragPaint = ensureVal(q, it).includes(idx) ? 'remove' : 'add';
+  applyPaintCell(cell);
+});
+document.addEventListener('pointermove', e => {
+  if (!dragPaint) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const cell = el && el.closest('[data-cell]');
+  if (cell) applyPaintCell(cell);
+});
+document.addEventListener('pointerup', () => { dragPaint = null; });
+document.addEventListener('pointercancel', () => { dragPaint = null; });
+
+$('answer-stage').addEventListener('click', e => {
+  const q = QUESTIONS[state.idx];
+  const it = state.items[state.idx];
+  if (it.status === 'solved' || it.status === 'revealed' || drawer) return;
+
+  const slot = e.target.closest('[data-slot]');
+  if (slot) {
+    Sound.tap(); Haptics.tap();
+    activeSlotId = slot.dataset.slot;
     renderPractice();
     return;
   }
-
-  const chEl = e.target.closest('[data-choice]');
-  if (chEl && !locked) {
-    it.val = chEl.dataset.choice;
-    lastFeedback = null;
+  const ch = e.target.closest('[data-choice]');
+  if (ch) {
+    Sound.tap(); Haptics.tap();
+    it.val = ch.dataset.choice;
     persist();
     renderPractice();
     return;
   }
-
-  const opEl = e.target.closest('[data-grid-op]');
-  if (opEl && !locked) {
-    handleGridOp(opEl.dataset.gridOp);
-    return;
-  }
-
-  const cellEl = e.target.closest('[data-cell]');
-  if (cellEl && !locked && q.type === 'grid10') {
-    const idx = +cellEl.dataset.cell;
-    let cells = ensureVal(q, it);
-    const pos = cells.indexOf(idx);
-    if (pos >= 0) cells.splice(pos, 1); else cells.push(idx);
-    lastFeedback = null;
-    persist();
-    renderPractice();
-  }
+  const op = e.target.closest('[data-grid-op]');
+  if (op) handleGridOp(op.dataset.gridOp);
 });
 
-// Desktop physical keyboard support
 document.addEventListener('keydown', e => {
-  if (currentView !== 'practice') return;
-  if (!$('map-modal').classList.contains('hidden')) {
-    if (e.key === 'Escape') closeMap();
-    return;
-  }
+  if (view !== 'practice') return;
+  if (!$('map-modal').classList.contains('hidden')) { if (e.key === 'Escape') closeMap(); return; }
+  if (drawer) { if (e.key === 'Enter') { e.preventDefault(); $('drawer-cta').click(); } return; }
   const q = QUESTIONS[state.idx];
   const it = state.items[state.idx];
-  if (q.type !== 'slots' || it.status === 'solved' || it.status === 'revealed') return;
+  if (it.status === 'solved' || it.status === 'revealed') return;
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (hasInput(q, ensureVal(q, it))) checkCurrent();
+    return;
+  }
+  if (q.type !== 'slots') return;
   const k = en(e.key);
   if (/^\d$/.test(k)) { e.preventDefault(); handleSlotInput(k); }
   else if (k === '/' || k === '.' || k === ',' || k === '٫' || k === '،') { e.preventDefault(); handleSlotInput('/'); }
   else if (e.key === 'Backspace') { e.preventDefault(); handleSlotInput('DEL'); }
-  else if (e.key === 'Tab' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    if (q.slots.length > 1) {
-      e.preventDefault();
-      const pos = q.slots.findIndex(s => s.id === activeSlotId);
-      const step = (e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey)) ? -1 : 1;
-      activeSlotId = q.slots[(pos + step + q.slots.length) % q.slots.length].id;
-      renderPractice();
-    }
-  } else if (e.key === 'Enter') {
+  else if ((e.key === 'Tab' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') && q.slots.length > 1) {
     e.preventDefault();
-    checkCurrent();
+    const pos = q.slots.findIndex(s => s.id === activeSlotId);
+    const step = (e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey)) ? -1 : 1;
+    activeSlotId = q.slots[(pos + step + q.slots.length) % q.slots.length].id;
+    renderPractice();
   }
 });
 
-/* ===== بازیابی هنگام باز کردن صفحه ===== */
+/* ===== Init & Reset ===== */
+function resetToLogin() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = { id: null, name: '', done: false, idx: 0, items: freshItems() };
+  drawer = null; activeSlotId = null; streak = 0; view = 'login';
+  $('nm').value = ''; $('login-err').textContent = '';
+  $('view-practice').classList.add('hidden');
+  $('view-summary').classList.add('hidden');
+  $('view-login').classList.remove('hidden');
+}
+
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#reset') resetToLogin();
+});
+
 (function init() {
-  if (location.hash === '#reset') {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    return;
-  }
+  if (location.hash === '#reset') { resetToLogin(); return; }
   let sv = null;
   try { sv = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
   if (!sv || !sv.id || !Array.isArray(sv.items) || sv.items.length !== QUESTIONS.length) return;
   state = sv;
   if (state.done) renderSummary(true, true);
-  else renderPractice();
+  else goToQuestion(state.idx || 0);
 })();
 </script>
 </body>
